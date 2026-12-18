@@ -1,3 +1,29 @@
+/* Give GitBook its desktop layout before bookdown initializes the toolbar
+   and collapses the table of contents. Leave mobile and print unchanged. */
+@media screen and (scripting: enabled) and (min-width: 601px) {
+  .book-summary ul.summary:not(:has(li.chapter.active)) > li[data-level] > ul > li > ul {
+    display: none;
+  }
+
+  .book.with-summary .book-body:not(.fixed) .book-header {
+    position: fixed;
+    inset: 0 0 auto 300px;
+  }
+
+  /* GitBook scrolls the outer panel on narrow screens and the inner
+     panel on wide screens. Reserve the same 50px as its fixed header. */
+  @media (max-width: 1240px) {
+    .book.with-summary .book-body:not(.fixed) {
+      top: 50px;
+    }
+  }
+  @media (width > 1240px) {
+    .book.with-summary .book-body:not(.fixed) .body-inner {
+      top: 50px;
+    }
+  }
+}
+
 p.caption {
   color: #777;
   margin-top: 10px;
