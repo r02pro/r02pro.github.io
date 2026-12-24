@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-18" />
+<meta name="date" content="2026-12-24" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -931,10 +931,11 @@ div.csl-indent {
 <div class="sourceCode" id="cb102"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb102-1"><a href="subsetting-and-modify-values.html#cb102-1" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>)</span>
 <span id="cb102-2"><a href="subsetting-and-modify-values.html#cb102-2" tabindex="-1"></a>y</span>
 <span id="cb102-3"><a href="subsetting-and-modify-values.html#cb102-3" tabindex="-1"></a><span class="co">#&gt;  [1]  TRUE FALSE  TRUE  TRUE FALSE  TRUE  TRUE FALSE  TRUE  TRUE</span></span>
-<span id="cb102-4"><a href="subsetting-and-modify-values.html#cb102-4" tabindex="-1"></a><span class="fu">names</span>(y) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Jan 1&quot;</span>, <span class="st">&quot;Jan 2&quot;</span>, <span class="st">&quot;Jan 3&quot;</span>, <span class="st">&quot;Jan 4&quot;</span>, <span class="st">&quot;Jan 5&quot;</span>, <span class="st">&quot;Jan 6&quot;</span>, <span class="st">&quot;Jan 7&quot;</span>, <span class="st">&quot;Jan 8&quot;</span>, <span class="st">&quot;Jan 9&quot;</span>, <span class="st">&quot;Jan 10&quot;</span>)</span>
-<span id="cb102-5"><a href="subsetting-and-modify-values.html#cb102-5" tabindex="-1"></a>y</span>
-<span id="cb102-6"><a href="subsetting-and-modify-values.html#cb102-6" tabindex="-1"></a><span class="co">#&gt;  Jan 1  Jan 2  Jan 3  Jan 4  Jan 5  Jan 6  Jan 7  Jan 8  Jan 9 Jan 10 </span></span>
-<span id="cb102-7"><a href="subsetting-and-modify-values.html#cb102-7" tabindex="-1"></a><span class="co">#&gt;   TRUE  FALSE   TRUE   TRUE  FALSE   TRUE   TRUE  FALSE   TRUE   TRUE</span></span></code></pre></div>
+<span id="cb102-4"><a href="subsetting-and-modify-values.html#cb102-4" tabindex="-1"></a><span class="fu">names</span>(y) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Jan 1&quot;</span>, <span class="st">&quot;Jan 2&quot;</span>, <span class="st">&quot;Jan 3&quot;</span>, <span class="st">&quot;Jan 4&quot;</span>, <span class="st">&quot;Jan 5&quot;</span>,</span>
+<span id="cb102-5"><a href="subsetting-and-modify-values.html#cb102-5" tabindex="-1"></a>              <span class="st">&quot;Jan 6&quot;</span>, <span class="st">&quot;Jan 7&quot;</span>, <span class="st">&quot;Jan 8&quot;</span>, <span class="st">&quot;Jan 9&quot;</span>, <span class="st">&quot;Jan 10&quot;</span>)</span>
+<span id="cb102-6"><a href="subsetting-and-modify-values.html#cb102-6" tabindex="-1"></a>y</span>
+<span id="cb102-7"><a href="subsetting-and-modify-values.html#cb102-7" tabindex="-1"></a><span class="co">#&gt;  Jan 1  Jan 2  Jan 3  Jan 4  Jan 5  Jan 6  Jan 7  Jan 8  Jan 9 Jan 10 </span></span>
+<span id="cb102-8"><a href="subsetting-and-modify-values.html#cb102-8" tabindex="-1"></a><span class="co">#&gt;   TRUE  FALSE   TRUE   TRUE  FALSE   TRUE   TRUE  FALSE   TRUE   TRUE</span></span></code></pre></div>
 <p>Again, the output after applying <code>names()</code> provides more information than before. You can also access element(s) and update their values via their names as we introduced just now. Reflectively, we can create an named vector whenever we want the vector itself to include more information, and the specific way to do that is really contingent upon our preferences and what we are given in each case.</p>
 <p>Now, it’s important to be aware that the value for an element’s name need to be a character vector. Actually, an element’s name is also a type of attributes of R Objects. We will introduce other types of attributes as we encounter them. The name attribute provides additional information regarding the meaning of each element, and enables us to extract values using the names.</p>
 <div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="subsetting-and-modify-values.html#cb103-1" tabindex="-1"></a><span class="fu">attributes</span>(x_w_name)</span>
@@ -1031,9 +1032,11 @@ div.csl-indent {
 <span id="cb117-5"><a href="subsetting-and-modify-values.html#cb117-5" tabindex="-1"></a>x_w_name[<span class="fu">c</span>(<span class="st">&quot;weight&quot;</span>, <span class="st">&quot;BMI&quot;</span>)]</span>
 <span id="cb117-6"><a href="subsetting-and-modify-values.html#cb117-6" tabindex="-1"></a><span class="co">#&gt; weight    BMI </span></span>
 <span id="cb117-7"><a href="subsetting-and-modify-values.html#cb117-7" tabindex="-1"></a><span class="co">#&gt;     60     22</span></span>
-<span id="cb117-8"><a href="subsetting-and-modify-values.html#cb117-8" tabindex="-1"></a>x_w_name[<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">3</span>)] <span class="co"># c(&quot;weight&quot;, &quot;BMI&quot;) and c(2, 3) refer to the same elements, so the last two lines lead to the same output</span></span>
-<span id="cb117-9"><a href="subsetting-and-modify-values.html#cb117-9" tabindex="-1"></a><span class="co">#&gt; weight    BMI </span></span>
-<span id="cb117-10"><a href="subsetting-and-modify-values.html#cb117-10" tabindex="-1"></a><span class="co">#&gt;     60     22</span></span></code></pre></div>
+<span id="cb117-8"><a href="subsetting-and-modify-values.html#cb117-8" tabindex="-1"></a><span class="co"># c(&quot;weight&quot;, &quot;BMI&quot;) and c(2, 3) refer to the same elements,</span></span>
+<span id="cb117-9"><a href="subsetting-and-modify-values.html#cb117-9" tabindex="-1"></a><span class="co"># so the next line gives the same output as the previous one</span></span>
+<span id="cb117-10"><a href="subsetting-and-modify-values.html#cb117-10" tabindex="-1"></a>x_w_name[<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">3</span>)]</span>
+<span id="cb117-11"><a href="subsetting-and-modify-values.html#cb117-11" tabindex="-1"></a><span class="co">#&gt; weight    BMI </span></span>
+<span id="cb117-12"><a href="subsetting-and-modify-values.html#cb117-12" tabindex="-1"></a><span class="co">#&gt;     60     22</span></span></code></pre></div>
 </div>
 <div id="access-and-modify-values-in-vectors-and-sub-vectors" class="section level3 hasAnchor" number="2.5.3">
 <h3><span class="header-section-number">2.5.3</span> Access and modify values in vectors and sub-vectors<a href="subsetting-and-modify-values.html#access-and-modify-values-in-vectors-and-sub-vectors" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1156,7 +1159,7 @@ gitbook.start({
     "size": 2
   },
   "edit": {
-    "link": "https://github.com/yangfengstat/r02pro_source/edit/main/02.05_Vector_Subsetting_and_Modifying_Values.Rmd",
+    "link": "https://github.com/r02pro/r02pro_source/edit/main/02.05_Vector_Subsetting_and_Modifying_Values.Rmd",
     "text": "Edit"
   },
   "history": {

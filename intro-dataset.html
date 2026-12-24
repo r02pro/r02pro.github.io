@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-18" />
+<meta name="date" content="2026-12-24" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1168,14 +1168,15 @@ div.csl-indent {
 <div class="sourceCode" id="cb459"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb459-1"><a href="intro-dataset.html#cb459-1" tabindex="-1"></a><span class="fu">unique</span>(sahp<span class="sc">$</span>kit_qual)</span>
 <span id="cb459-2"><a href="intro-dataset.html#cb459-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Good&quot;      &quot;Average&quot;   &quot;Fair&quot;      &quot;Excellent&quot;</span></span></code></pre></div>
 <p>In addition to having four different quality values, they have an internal ordering among them. In particular, we know Fair &lt; Average &lt; Good &lt; Excellent. To reflect this intrinsic order, you can convert this variable into an <em>ordered factor</em> using the same <code>factor()</code> function, setting <code>ordered = TRUE</code> and specifying the <code>levels</code> in the ascending order of the desired ordering.</p>
-<div class="sourceCode" id="cb460"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb460-1"><a href="intro-dataset.html#cb460-1" tabindex="-1"></a>kit_qual_ordered_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(sahp<span class="sc">$</span>kit_qual, </span>
-<span id="cb460-2"><a href="intro-dataset.html#cb460-2" tabindex="-1"></a>                                  <span class="at">ordered =</span> <span class="cn">TRUE</span>, </span>
-<span id="cb460-3"><a href="intro-dataset.html#cb460-3" tabindex="-1"></a>                                  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Fair&quot;</span>, <span class="st">&quot;Average&quot;</span>, <span class="st">&quot;Good&quot;</span>, <span class="st">&quot;Excellent&quot;</span>)) <span class="co">#covert to ordered factor</span></span>
-<span id="cb460-4"><a href="intro-dataset.html#cb460-4" tabindex="-1"></a><span class="fu">summary</span>(kit_qual_ordered_factor)</span>
-<span id="cb460-5"><a href="intro-dataset.html#cb460-5" tabindex="-1"></a><span class="co">#&gt;      Fair   Average      Good Excellent </span></span>
-<span id="cb460-6"><a href="intro-dataset.html#cb460-6" tabindex="-1"></a><span class="co">#&gt;         9        85        57        14</span></span>
-<span id="cb460-7"><a href="intro-dataset.html#cb460-7" tabindex="-1"></a><span class="fu">str</span>(kit_qual_ordered_factor)</span>
-<span id="cb460-8"><a href="intro-dataset.html#cb460-8" tabindex="-1"></a><span class="co">#&gt;  Ord.factor w/ 4 levels &quot;Fair&quot;&lt;&quot;Average&quot;&lt;..: 3 3 3 2 2 3 2 2 2 1 ...</span></span></code></pre></div>
+<div class="sourceCode" id="cb460"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb460-1"><a href="intro-dataset.html#cb460-1" tabindex="-1"></a><span class="co"># convert to an ordered factor</span></span>
+<span id="cb460-2"><a href="intro-dataset.html#cb460-2" tabindex="-1"></a>kit_qual_ordered_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(sahp<span class="sc">$</span>kit_qual, </span>
+<span id="cb460-3"><a href="intro-dataset.html#cb460-3" tabindex="-1"></a>                                  <span class="at">ordered =</span> <span class="cn">TRUE</span>, </span>
+<span id="cb460-4"><a href="intro-dataset.html#cb460-4" tabindex="-1"></a>                                  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Fair&quot;</span>, <span class="st">&quot;Average&quot;</span>, <span class="st">&quot;Good&quot;</span>, <span class="st">&quot;Excellent&quot;</span>))</span>
+<span id="cb460-5"><a href="intro-dataset.html#cb460-5" tabindex="-1"></a><span class="fu">summary</span>(kit_qual_ordered_factor)</span>
+<span id="cb460-6"><a href="intro-dataset.html#cb460-6" tabindex="-1"></a><span class="co">#&gt;      Fair   Average      Good Excellent </span></span>
+<span id="cb460-7"><a href="intro-dataset.html#cb460-7" tabindex="-1"></a><span class="co">#&gt;         9        85        57        14</span></span>
+<span id="cb460-8"><a href="intro-dataset.html#cb460-8" tabindex="-1"></a><span class="fu">str</span>(kit_qual_ordered_factor)</span>
+<span id="cb460-9"><a href="intro-dataset.html#cb460-9" tabindex="-1"></a><span class="co">#&gt;  Ord.factor w/ 4 levels &quot;Fair&quot;&lt;&quot;Average&quot;&lt;..: 3 3 3 2 2 3 2 2 2 1 ...</span></span></code></pre></div>
 <p><strong><em>c. Converting a character vector to a logical vector</em></strong></p>
 <p>Lastly, let’s look at the variable <code>central_air</code>, representing a house’s AC condition. As before, let’s get the unique elements.</p>
 <div class="sourceCode" id="cb461"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb461-1"><a href="intro-dataset.html#cb461-1" tabindex="-1"></a><span class="fu">unique</span>(sahp<span class="sc">$</span>central_air)</span>
@@ -1280,7 +1281,7 @@ gitbook.start({
     "size": 2
   },
   "edit": {
-    "link": "https://github.com/yangfengstat/r02pro_source/edit/main/05.01_Introduction_to_Datasets.Rmd",
+    "link": "https://github.com/r02pro/r02pro_source/edit/main/05.01_Introduction_to_Datasets.Rmd",
     "text": "Edit"
   },
   "history": {

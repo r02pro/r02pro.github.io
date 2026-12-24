@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-18" />
+<meta name="date" content="2026-12-24" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -931,26 +931,27 @@ div.csl-indent {
 <span id="cb765-19"><a href="create-variables.html#cb765-19" tabindex="-1"></a><span class="co">#&gt; # ℹ 65,521 more rows</span></span></code></pre></div>
 <p>From the result, you can check that the resulting tibble has 5 columns, with the last column being the newly created variable <code>total_GDP</code>. You can use <code>mutate()</code> to create multiple variables at the same time following the same format.</p>
 <div class="sourceCode" id="cb766"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb766-1"><a href="create-variables.html#cb766-1" tabindex="-1"></a>gm <span class="sc">%&gt;%</span> </span>
-<span id="cb766-2"><a href="create-variables.html#cb766-2" tabindex="-1"></a>  <span class="fu">select</span>(country, year, population, GDP_per_capita, livercancer_newcases_male, livercancer_newcases_female) <span class="sc">%&gt;%</span></span>
-<span id="cb766-3"><a href="create-variables.html#cb766-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total_GDP =</span> GDP_per_capita <span class="sc">*</span> population,</span>
-<span id="cb766-4"><a href="create-variables.html#cb766-4" tabindex="-1"></a>         <span class="at">livercancer_newcases =</span> livercancer_newcases_male <span class="sc">+</span> </span>
-<span id="cb766-5"><a href="create-variables.html#cb766-5" tabindex="-1"></a>           livercancer_newcases_female) </span>
-<span id="cb766-6"><a href="create-variables.html#cb766-6" tabindex="-1"></a><span class="co">#&gt; # A tibble: 65,531 × 8</span></span>
-<span id="cb766-7"><a href="create-variables.html#cb766-7" tabindex="-1"></a><span class="co">#&gt;    country  year population GDP_per_capita livercancer_newcases_male</span></span>
-<span id="cb766-8"><a href="create-variables.html#cb766-8" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;   &lt;dbl&gt;      &lt;dbl&gt;          &lt;dbl&gt;                     &lt;dbl&gt;</span></span>
-<span id="cb766-9"><a href="create-variables.html#cb766-9" tabindex="-1"></a><span class="co">#&gt;  1 Albania  1999     3130             1.96                     17.8 </span></span>
-<span id="cb766-10"><a href="create-variables.html#cb766-10" tabindex="-1"></a><span class="co">#&gt;  2 Albania  2000     3130             2.14                     17.1 </span></span>
-<span id="cb766-11"><a href="create-variables.html#cb766-11" tabindex="-1"></a><span class="co">#&gt;  3 Albania  2001     3130             2.25                     16.4 </span></span>
-<span id="cb766-12"><a href="create-variables.html#cb766-12" tabindex="-1"></a><span class="co">#&gt;  4 Albania  2002     3120             2.38                     15.7 </span></span>
-<span id="cb766-13"><a href="create-variables.html#cb766-13" tabindex="-1"></a><span class="co">#&gt;  5 Albania  2003     3100             2.52                     15.1 </span></span>
-<span id="cb766-14"><a href="create-variables.html#cb766-14" tabindex="-1"></a><span class="co">#&gt;  6 Albania  2004     3090             2.68                     14.4 </span></span>
-<span id="cb766-15"><a href="create-variables.html#cb766-15" tabindex="-1"></a><span class="co">#&gt;  7 Andorra  1999       65.4          34.3                       5.99</span></span>
-<span id="cb766-16"><a href="create-variables.html#cb766-16" tabindex="-1"></a><span class="co">#&gt;  8 Andorra  2000       67.3          36                         6.05</span></span>
-<span id="cb766-17"><a href="create-variables.html#cb766-17" tabindex="-1"></a><span class="co">#&gt;  9 Andorra  2001       70            36.2                       6.12</span></span>
-<span id="cb766-18"><a href="create-variables.html#cb766-18" tabindex="-1"></a><span class="co">#&gt; 10 Andorra  2002       73.2          37.6                       6.19</span></span>
-<span id="cb766-19"><a href="create-variables.html#cb766-19" tabindex="-1"></a><span class="co">#&gt; # ℹ 65,521 more rows</span></span>
-<span id="cb766-20"><a href="create-variables.html#cb766-20" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more variables: livercancer_newcases_female &lt;dbl&gt;, total_GDP &lt;dbl&gt;,</span></span>
-<span id="cb766-21"><a href="create-variables.html#cb766-21" tabindex="-1"></a><span class="co">#&gt; #   livercancer_newcases &lt;dbl&gt;</span></span></code></pre></div>
+<span id="cb766-2"><a href="create-variables.html#cb766-2" tabindex="-1"></a>  <span class="fu">select</span>(country, year, population, GDP_per_capita,</span>
+<span id="cb766-3"><a href="create-variables.html#cb766-3" tabindex="-1"></a>         livercancer_newcases_male, livercancer_newcases_female) <span class="sc">%&gt;%</span></span>
+<span id="cb766-4"><a href="create-variables.html#cb766-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total_GDP =</span> GDP_per_capita <span class="sc">*</span> population,</span>
+<span id="cb766-5"><a href="create-variables.html#cb766-5" tabindex="-1"></a>         <span class="at">livercancer_newcases =</span> livercancer_newcases_male <span class="sc">+</span> </span>
+<span id="cb766-6"><a href="create-variables.html#cb766-6" tabindex="-1"></a>           livercancer_newcases_female) </span>
+<span id="cb766-7"><a href="create-variables.html#cb766-7" tabindex="-1"></a><span class="co">#&gt; # A tibble: 65,531 × 8</span></span>
+<span id="cb766-8"><a href="create-variables.html#cb766-8" tabindex="-1"></a><span class="co">#&gt;    country  year population GDP_per_capita livercancer_newcases_male</span></span>
+<span id="cb766-9"><a href="create-variables.html#cb766-9" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;   &lt;dbl&gt;      &lt;dbl&gt;          &lt;dbl&gt;                     &lt;dbl&gt;</span></span>
+<span id="cb766-10"><a href="create-variables.html#cb766-10" tabindex="-1"></a><span class="co">#&gt;  1 Albania  1999     3130             1.96                     17.8 </span></span>
+<span id="cb766-11"><a href="create-variables.html#cb766-11" tabindex="-1"></a><span class="co">#&gt;  2 Albania  2000     3130             2.14                     17.1 </span></span>
+<span id="cb766-12"><a href="create-variables.html#cb766-12" tabindex="-1"></a><span class="co">#&gt;  3 Albania  2001     3130             2.25                     16.4 </span></span>
+<span id="cb766-13"><a href="create-variables.html#cb766-13" tabindex="-1"></a><span class="co">#&gt;  4 Albania  2002     3120             2.38                     15.7 </span></span>
+<span id="cb766-14"><a href="create-variables.html#cb766-14" tabindex="-1"></a><span class="co">#&gt;  5 Albania  2003     3100             2.52                     15.1 </span></span>
+<span id="cb766-15"><a href="create-variables.html#cb766-15" tabindex="-1"></a><span class="co">#&gt;  6 Albania  2004     3090             2.68                     14.4 </span></span>
+<span id="cb766-16"><a href="create-variables.html#cb766-16" tabindex="-1"></a><span class="co">#&gt;  7 Andorra  1999       65.4          34.3                       5.99</span></span>
+<span id="cb766-17"><a href="create-variables.html#cb766-17" tabindex="-1"></a><span class="co">#&gt;  8 Andorra  2000       67.3          36                         6.05</span></span>
+<span id="cb766-18"><a href="create-variables.html#cb766-18" tabindex="-1"></a><span class="co">#&gt;  9 Andorra  2001       70            36.2                       6.12</span></span>
+<span id="cb766-19"><a href="create-variables.html#cb766-19" tabindex="-1"></a><span class="co">#&gt; 10 Andorra  2002       73.2          37.6                       6.19</span></span>
+<span id="cb766-20"><a href="create-variables.html#cb766-20" tabindex="-1"></a><span class="co">#&gt; # ℹ 65,521 more rows</span></span>
+<span id="cb766-21"><a href="create-variables.html#cb766-21" tabindex="-1"></a><span class="co">#&gt; # ℹ 3 more variables: livercancer_newcases_female &lt;dbl&gt;, total_GDP &lt;dbl&gt;,</span></span>
+<span id="cb766-22"><a href="create-variables.html#cb766-22" tabindex="-1"></a><span class="co">#&gt; #   livercancer_newcases &lt;dbl&gt;</span></span></code></pre></div>
 <p>This operation adds two new columns <code>total_GDP</code> and <code>livercancer_newcases</code> to the existing tibble. Note that the <code>mutate()</code> function can <strong>only</strong> use the variables inside the <code>select()</code> function. The following code will show an error since <code>livercancer_newcases_male</code> is not included in the <code>select()</code> function.</p>
 <div class="sourceCode" id="cb767"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb767-1"><a href="create-variables.html#cb767-1" tabindex="-1"></a>gm <span class="sc">%&gt;%</span> </span>
 <span id="cb767-2"><a href="create-variables.html#cb767-2" tabindex="-1"></a>  <span class="fu">select</span>(country, year, population, GDP_per_capita) <span class="sc">%&gt;%</span> </span>
@@ -1055,7 +1056,7 @@ gitbook.start({
     "size": 2
   },
   "edit": {
-    "link": "https://github.com/yangfengstat/r02pro_source/edit/main/08.04_Create_New_Variables.Rmd",
+    "link": "https://github.com/r02pro/r02pro_source/edit/main/08.04_Create_New_Variables.Rmd",
     "text": "Edit"
   },
   "history": {

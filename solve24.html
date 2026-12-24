@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-18" />
+<meta name="date" content="2026-12-24" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -958,44 +958,45 @@ div.csl-indent {
 <span id="cb1016-2"><a href="solve24.html#cb1016-2" tabindex="-1"></a><span class="fu">require</span>(gtools)</span>
 <span id="cb1016-3"><a href="solve24.html#cb1016-3" tabindex="-1"></a>n_nums <span class="ot">&lt;-</span> <span class="fu">length</span>(nums)</span>
 <span id="cb1016-4"><a href="solve24.html#cb1016-4" tabindex="-1"></a></span>
-<span id="cb1016-5"><a href="solve24.html#cb1016-5" tabindex="-1"></a>nums_perm <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">permutations</span>(n_nums, n_nums, nums, <span class="at">set =</span> <span class="cn">FALSE</span>))  <span class="co">#generate all number permutations </span></span>
-<span id="cb1016-6"><a href="solve24.html#cb1016-6" tabindex="-1"></a></span>
-<span id="cb1016-7"><a href="solve24.html#cb1016-7" tabindex="-1"></a>n_ops <span class="ot">&lt;-</span> <span class="dv">6</span></span>
-<span id="cb1016-8"><a href="solve24.html#cb1016-8" tabindex="-1"></a>op_mat <span class="ot">&lt;-</span> <span class="fu">permutations</span>(n_ops, n_nums<span class="dv">-1</span>, <span class="at">repeats.allowed =</span> <span class="cn">TRUE</span>) <span class="co">#generate all operator sequences</span></span>
-<span id="cb1016-9"><a href="solve24.html#cb1016-9" tabindex="-1"></a>op_mat <span class="ot">&lt;-</span> op_mat[op_mat[,<span class="dv">1</span>]<span class="sc">&lt;=</span><span class="dv">4</span>, ] <span class="co">#remove redundant ones</span></span>
-<span id="cb1016-10"><a href="solve24.html#cb1016-10" tabindex="-1"></a>n_sols <span class="ot">&lt;-</span> <span class="dv">0</span>  <span class="co">#initialize the number of solutions to be 0</span></span>
-<span id="cb1016-11"><a href="solve24.html#cb1016-11" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(nums_perm))  </span>
-<span id="cb1016-12"><a href="solve24.html#cb1016-12" tabindex="-1"></a><span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(op_mat)){ <span class="co">#loop over all possible operator sequences</span></span>
-<span id="cb1016-13"><a href="solve24.html#cb1016-13" tabindex="-1"></a>  num_cur <span class="ot">&lt;-</span> nums_perm[i, ] <span class="co">#get the current permutation</span></span>
-<span id="cb1016-14"><a href="solve24.html#cb1016-14" tabindex="-1"></a>  op_cur <span class="ot">&lt;-</span> op_mat[j, ] <span class="co">#get the current operator sequence</span></span>
-<span id="cb1016-15"><a href="solve24.html#cb1016-15" tabindex="-1"></a>  sol <span class="ot">&lt;-</span> <span class="fu">num_op</span>(num_cur, op_cur) <span class="co">#get the steps for the chain shape</span></span>
-<span id="cb1016-16"><a href="solve24.html#cb1016-16" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">isTRUE</span>(<span class="fu">abs</span>(sol[n_nums] <span class="sc">-</span> goal) <span class="sc">&lt;</span> <span class="fl">1e-5</span> <span class="sc">&amp;</span> <span class="fu">all</span>(sol <span class="sc">&gt;=</span> <span class="dv">0</span>))){ <span class="co">#check if it is a solution</span></span>
-<span id="cb1016-17"><a href="solve24.html#cb1016-17" tabindex="-1"></a>    n_sols <span class="ot">&lt;-</span> n_sols <span class="sc">+</span> <span class="dv">1</span> <span class="co">#increase the solution counter</span></span>
-<span id="cb1016-18"><a href="solve24.html#cb1016-18" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">&quot;Solution #&quot;</span>, n_sols, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1016-19"><a href="solve24.html#cb1016-19" tabindex="-1"></a>    <span class="fu">print_sol</span>(num_cur, sol, op_cur) <span class="co">#print the solution</span></span>
-<span id="cb1016-20"><a href="solve24.html#cb1016-20" tabindex="-1"></a>  }</span>
-<span id="cb1016-21"><a href="solve24.html#cb1016-21" tabindex="-1"></a>  <span class="cf">if</span>(n_sols <span class="sc">&gt;=</span> n_sols_max){</span>
-<span id="cb1016-22"><a href="solve24.html#cb1016-22" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">invisible</span>(<span class="cn">NULL</span>))</span>
-<span id="cb1016-23"><a href="solve24.html#cb1016-23" tabindex="-1"></a>  }</span>
-<span id="cb1016-24"><a href="solve24.html#cb1016-24" tabindex="-1"></a>  <span class="cf">if</span>(n_nums <span class="sc">==</span> <span class="dv">4</span>){ <span class="co">#also check the (n1 op n2) op (n3 op n4) pair shape</span></span>
-<span id="cb1016-25"><a href="solve24.html#cb1016-25" tabindex="-1"></a>    sol_pair <span class="ot">&lt;-</span> <span class="fu">num_op_pair</span>(num_cur, op_cur)</span>
-<span id="cb1016-26"><a href="solve24.html#cb1016-26" tabindex="-1"></a>    <span class="co">#isTRUE() guards against NA/NaN, which can arise here (e.g. 0/0)</span></span>
-<span id="cb1016-27"><a href="solve24.html#cb1016-27" tabindex="-1"></a>    <span class="co">#since left and right are independently computed, unlike the chain shape</span></span>
-<span id="cb1016-28"><a href="solve24.html#cb1016-28" tabindex="-1"></a>    <span class="cf">if</span>(<span class="fu">isTRUE</span>(<span class="fu">abs</span>(sol_pair[<span class="dv">3</span>] <span class="sc">-</span> goal) <span class="sc">&lt;</span> <span class="fl">1e-5</span> <span class="sc">&amp;</span> <span class="fu">all</span>(sol_pair <span class="sc">&gt;=</span> <span class="dv">0</span>))){ <span class="co">#check if it is a solution</span></span>
-<span id="cb1016-29"><a href="solve24.html#cb1016-29" tabindex="-1"></a>      n_sols <span class="ot">&lt;-</span> n_sols <span class="sc">+</span> <span class="dv">1</span> <span class="co">#increase the solution counter</span></span>
-<span id="cb1016-30"><a href="solve24.html#cb1016-30" tabindex="-1"></a>      <span class="fu">cat</span>(<span class="st">&quot;Solution #&quot;</span>, n_sols, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1016-31"><a href="solve24.html#cb1016-31" tabindex="-1"></a>      <span class="fu">print_sol_pair</span>(num_cur, sol_pair, op_cur) <span class="co">#print the solution</span></span>
-<span id="cb1016-32"><a href="solve24.html#cb1016-32" tabindex="-1"></a>    }</span>
-<span id="cb1016-33"><a href="solve24.html#cb1016-33" tabindex="-1"></a>    <span class="cf">if</span>(n_sols <span class="sc">&gt;=</span> n_sols_max){</span>
-<span id="cb1016-34"><a href="solve24.html#cb1016-34" tabindex="-1"></a>      <span class="fu">return</span>(<span class="fu">invisible</span>(<span class="cn">NULL</span>))</span>
-<span id="cb1016-35"><a href="solve24.html#cb1016-35" tabindex="-1"></a>    }</span>
-<span id="cb1016-36"><a href="solve24.html#cb1016-36" tabindex="-1"></a>  }</span>
+<span id="cb1016-5"><a href="solve24.html#cb1016-5" tabindex="-1"></a><span class="co"># generate all number permutations</span></span>
+<span id="cb1016-6"><a href="solve24.html#cb1016-6" tabindex="-1"></a>nums_perm <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">permutations</span>(n_nums, n_nums, nums, <span class="at">set =</span> <span class="cn">FALSE</span>)) </span>
+<span id="cb1016-7"><a href="solve24.html#cb1016-7" tabindex="-1"></a></span>
+<span id="cb1016-8"><a href="solve24.html#cb1016-8" tabindex="-1"></a>n_ops <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb1016-9"><a href="solve24.html#cb1016-9" tabindex="-1"></a>op_mat <span class="ot">&lt;-</span> <span class="fu">permutations</span>(n_ops, n_nums<span class="dv">-1</span>, <span class="at">repeats.allowed =</span> <span class="cn">TRUE</span>) <span class="co">#generate all operator sequences</span></span>
+<span id="cb1016-10"><a href="solve24.html#cb1016-10" tabindex="-1"></a>op_mat <span class="ot">&lt;-</span> op_mat[op_mat[,<span class="dv">1</span>]<span class="sc">&lt;=</span><span class="dv">4</span>, ] <span class="co">#remove redundant ones</span></span>
+<span id="cb1016-11"><a href="solve24.html#cb1016-11" tabindex="-1"></a>n_sols <span class="ot">&lt;-</span> <span class="dv">0</span>  <span class="co">#initialize the number of solutions to be 0</span></span>
+<span id="cb1016-12"><a href="solve24.html#cb1016-12" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(nums_perm))  </span>
+<span id="cb1016-13"><a href="solve24.html#cb1016-13" tabindex="-1"></a><span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(op_mat)){ <span class="co">#loop over all possible operator sequences</span></span>
+<span id="cb1016-14"><a href="solve24.html#cb1016-14" tabindex="-1"></a>  num_cur <span class="ot">&lt;-</span> nums_perm[i, ] <span class="co">#get the current permutation</span></span>
+<span id="cb1016-15"><a href="solve24.html#cb1016-15" tabindex="-1"></a>  op_cur <span class="ot">&lt;-</span> op_mat[j, ] <span class="co">#get the current operator sequence</span></span>
+<span id="cb1016-16"><a href="solve24.html#cb1016-16" tabindex="-1"></a>  sol <span class="ot">&lt;-</span> <span class="fu">num_op</span>(num_cur, op_cur) <span class="co">#get the steps for the chain shape</span></span>
+<span id="cb1016-17"><a href="solve24.html#cb1016-17" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">isTRUE</span>(<span class="fu">abs</span>(sol[n_nums] <span class="sc">-</span> goal) <span class="sc">&lt;</span> <span class="fl">1e-5</span> <span class="sc">&amp;</span> <span class="fu">all</span>(sol <span class="sc">&gt;=</span> <span class="dv">0</span>))){ <span class="co">#check if it is a solution</span></span>
+<span id="cb1016-18"><a href="solve24.html#cb1016-18" tabindex="-1"></a>    n_sols <span class="ot">&lt;-</span> n_sols <span class="sc">+</span> <span class="dv">1</span> <span class="co">#increase the solution counter</span></span>
+<span id="cb1016-19"><a href="solve24.html#cb1016-19" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">&quot;Solution #&quot;</span>, n_sols, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1016-20"><a href="solve24.html#cb1016-20" tabindex="-1"></a>    <span class="fu">print_sol</span>(num_cur, sol, op_cur) <span class="co">#print the solution</span></span>
+<span id="cb1016-21"><a href="solve24.html#cb1016-21" tabindex="-1"></a>  }</span>
+<span id="cb1016-22"><a href="solve24.html#cb1016-22" tabindex="-1"></a>  <span class="cf">if</span>(n_sols <span class="sc">&gt;=</span> n_sols_max){</span>
+<span id="cb1016-23"><a href="solve24.html#cb1016-23" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">invisible</span>(<span class="cn">NULL</span>))</span>
+<span id="cb1016-24"><a href="solve24.html#cb1016-24" tabindex="-1"></a>  }</span>
+<span id="cb1016-25"><a href="solve24.html#cb1016-25" tabindex="-1"></a>  <span class="cf">if</span>(n_nums <span class="sc">==</span> <span class="dv">4</span>){ <span class="co">#also check the (n1 op n2) op (n3 op n4) pair shape</span></span>
+<span id="cb1016-26"><a href="solve24.html#cb1016-26" tabindex="-1"></a>    sol_pair <span class="ot">&lt;-</span> <span class="fu">num_op_pair</span>(num_cur, op_cur)</span>
+<span id="cb1016-27"><a href="solve24.html#cb1016-27" tabindex="-1"></a>    <span class="co">#isTRUE() guards against NA/NaN, which can arise here (e.g. 0/0)</span></span>
+<span id="cb1016-28"><a href="solve24.html#cb1016-28" tabindex="-1"></a>    <span class="co">#since left and right are independently computed, unlike the chain shape</span></span>
+<span id="cb1016-29"><a href="solve24.html#cb1016-29" tabindex="-1"></a>    <span class="cf">if</span>(<span class="fu">isTRUE</span>(<span class="fu">abs</span>(sol_pair[<span class="dv">3</span>] <span class="sc">-</span> goal) <span class="sc">&lt;</span> <span class="fl">1e-5</span> <span class="sc">&amp;</span> <span class="fu">all</span>(sol_pair <span class="sc">&gt;=</span> <span class="dv">0</span>))){ <span class="co">#check if it is a solution</span></span>
+<span id="cb1016-30"><a href="solve24.html#cb1016-30" tabindex="-1"></a>      n_sols <span class="ot">&lt;-</span> n_sols <span class="sc">+</span> <span class="dv">1</span> <span class="co">#increase the solution counter</span></span>
+<span id="cb1016-31"><a href="solve24.html#cb1016-31" tabindex="-1"></a>      <span class="fu">cat</span>(<span class="st">&quot;Solution #&quot;</span>, n_sols, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1016-32"><a href="solve24.html#cb1016-32" tabindex="-1"></a>      <span class="fu">print_sol_pair</span>(num_cur, sol_pair, op_cur) <span class="co">#print the solution</span></span>
+<span id="cb1016-33"><a href="solve24.html#cb1016-33" tabindex="-1"></a>    }</span>
+<span id="cb1016-34"><a href="solve24.html#cb1016-34" tabindex="-1"></a>    <span class="cf">if</span>(n_sols <span class="sc">&gt;=</span> n_sols_max){</span>
+<span id="cb1016-35"><a href="solve24.html#cb1016-35" tabindex="-1"></a>      <span class="fu">return</span>(<span class="fu">invisible</span>(<span class="cn">NULL</span>))</span>
+<span id="cb1016-36"><a href="solve24.html#cb1016-36" tabindex="-1"></a>    }</span>
 <span id="cb1016-37"><a href="solve24.html#cb1016-37" tabindex="-1"></a>  }</span>
-<span id="cb1016-38"><a href="solve24.html#cb1016-38" tabindex="-1"></a><span class="cf">if</span>(n_sols <span class="sc">==</span> <span class="dv">0</span>){ <span class="co">#fail to find a solution</span></span>
-<span id="cb1016-39"><a href="solve24.html#cb1016-39" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Solution not exist!&quot;</span>)</span>
-<span id="cb1016-40"><a href="solve24.html#cb1016-40" tabindex="-1"></a>}</span>
-<span id="cb1016-41"><a href="solve24.html#cb1016-41" tabindex="-1"></a></span>
-<span id="cb1016-42"><a href="solve24.html#cb1016-42" tabindex="-1"></a>}</span></code></pre></div>
+<span id="cb1016-38"><a href="solve24.html#cb1016-38" tabindex="-1"></a>  }</span>
+<span id="cb1016-39"><a href="solve24.html#cb1016-39" tabindex="-1"></a><span class="cf">if</span>(n_sols <span class="sc">==</span> <span class="dv">0</span>){ <span class="co">#fail to find a solution</span></span>
+<span id="cb1016-40"><a href="solve24.html#cb1016-40" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;Solution not exist!&quot;</span>)</span>
+<span id="cb1016-41"><a href="solve24.html#cb1016-41" tabindex="-1"></a>}</span>
+<span id="cb1016-42"><a href="solve24.html#cb1016-42" tabindex="-1"></a></span>
+<span id="cb1016-43"><a href="solve24.html#cb1016-43" tabindex="-1"></a>}</span></code></pre></div>
 <p>Now, we are reading to look at some examples.</p>
 <div class="sourceCode" id="cb1017"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1017-1"><a href="solve24.html#cb1017-1" tabindex="-1"></a><span class="fu">solve_24</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>)</span>
 <span id="cb1017-2"><a href="solve24.html#cb1017-2" tabindex="-1"></a><span class="co">#&gt; Solution # 1 </span></span>
@@ -1109,7 +1110,7 @@ gitbook.start({
     "size": 2
   },
   "edit": {
-    "link": "https://github.com/yangfengstat/r02pro_source/edit/main/14.03_Solve24_Function.Rmd",
+    "link": "https://github.com/r02pro/r02pro_source/edit/main/14.03_Solve24_Function.Rmd",
     "text": "Edit"
   },
   "history": {

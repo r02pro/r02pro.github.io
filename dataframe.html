@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-18" />
+<meta name="date" content="2026-12-24" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -958,7 +958,8 @@ div.csl-indent {
 <span id="cb377-9"><a href="dataframe.html#cb377-9" tabindex="-1"></a><span class="co">#&gt; [6,] &quot;pig&quot;   &quot;2021&quot; &quot;800&quot;  &quot;2.3&quot;  &quot;1&quot;       &quot;FALSE&quot;</span></span></code></pre></div>
 </div>
 <p>In the process of creating data frames, you can also name each column.</p>
-<div class="sourceCode" id="cb378"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb378-1"><a href="dataframe.html#cb378-1" tabindex="-1"></a>my_data_frame2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">ani =</span> animal, <span class="at">y =</span> year, <span class="at">w =</span> weight, <span class="at">h =</span> height, <span class="at">con =</span> condition, <span class="at">hea =</span> healthy)</span></code></pre></div>
+<div class="sourceCode" id="cb378"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb378-1"><a href="dataframe.html#cb378-1" tabindex="-1"></a>my_data_frame2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">ani =</span> animal, <span class="at">y =</span> year, <span class="at">w =</span> weight, <span class="at">h =</span> height,</span>
+<span id="cb378-2"><a href="dataframe.html#cb378-2" tabindex="-1"></a>                             <span class="at">con =</span> condition, <span class="at">hea =</span> healthy)</span></code></pre></div>
 <p>In Section <a href="numeric-vector-statistics.html#numeric-vector-statistics">3.3</a>, we introduced the very useful function <code>summary()</code>, which returns important summary statistics for a vector. Using <code>summary()</code> on a data frame, you get the summary statistics for each variable.</p>
 <div class="sourceCode" id="cb379"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb379-1"><a href="dataframe.html#cb379-1" tabindex="-1"></a><span class="fu">summary</span>(my_data_frame)</span>
 <span id="cb379-2"><a href="dataframe.html#cb379-2" tabindex="-1"></a><span class="co">#&gt;        animal       year          weight        height          condition</span></span>
@@ -1000,16 +1001,17 @@ div.csl-indent {
 <h3><span class="header-section-number">4.3.2</span> Adding Observations or Variables in Data Frames<a href="dataframe.html#adding-observations-or-variables-in-data-frames" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Sometimes, you may want to add additional entries to the 1st dimension (i.e., rows/observations) or the 2nd dimension (i.e., columns/variables) to an existing data frame.</p>
 <p>To add additional observations, you need to put the additional observations or variables into a new data frame, and use the <code>rbind()</code> function.</p>
-<div class="sourceCode" id="cb382"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb382-1"><a href="dataframe.html#cb382-1" tabindex="-1"></a>new_obs <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">animal =</span> <span class="st">&quot;pig&quot;</span>, <span class="at">year =</span> <span class="dv">2018</span>, <span class="at">weight =</span> <span class="dv">200</span>, <span class="at">height =</span> <span class="fl">1.9</span>, <span class="at">condition =</span> <span class="st">&quot;excellent&quot;</span>, <span class="at">healthy =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb382-2"><a href="dataframe.html#cb382-2" tabindex="-1"></a><span class="fu">rbind</span>(my_data_frame, new_obs)</span>
-<span id="cb382-3"><a href="dataframe.html#cb382-3" tabindex="-1"></a><span class="co">#&gt;   animal year weight height condition healthy</span></span>
-<span id="cb382-4"><a href="dataframe.html#cb382-4" tabindex="-1"></a><span class="co">#&gt; 1  sheep 2019    110    2.2 excellent    TRUE</span></span>
-<span id="cb382-5"><a href="dataframe.html#cb382-5" tabindex="-1"></a><span class="co">#&gt; 2  sheep 2020    120    2.4      good    TRUE</span></span>
-<span id="cb382-6"><a href="dataframe.html#cb382-6" tabindex="-1"></a><span class="co">#&gt; 3  sheep 2021    140    2.7      &lt;NA&gt;    TRUE</span></span>
-<span id="cb382-7"><a href="dataframe.html#cb382-7" tabindex="-1"></a><span class="co">#&gt; 4    pig 2019     NA    2.0 excellent    TRUE</span></span>
-<span id="cb382-8"><a href="dataframe.html#cb382-8" tabindex="-1"></a><span class="co">#&gt; 5    pig 2020    300    2.1      good    TRUE</span></span>
-<span id="cb382-9"><a href="dataframe.html#cb382-9" tabindex="-1"></a><span class="co">#&gt; 6    pig 2021    800    2.3   average   FALSE</span></span>
-<span id="cb382-10"><a href="dataframe.html#cb382-10" tabindex="-1"></a><span class="co">#&gt; 7    pig 2018    200    1.9 excellent    TRUE</span></span></code></pre></div>
+<div class="sourceCode" id="cb382"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb382-1"><a href="dataframe.html#cb382-1" tabindex="-1"></a>new_obs <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">animal =</span> <span class="st">&quot;pig&quot;</span>, <span class="at">year =</span> <span class="dv">2018</span>, <span class="at">weight =</span> <span class="dv">200</span>, <span class="at">height =</span> <span class="fl">1.9</span>,</span>
+<span id="cb382-2"><a href="dataframe.html#cb382-2" tabindex="-1"></a>                      <span class="at">condition =</span> <span class="st">&quot;excellent&quot;</span>, <span class="at">healthy =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb382-3"><a href="dataframe.html#cb382-3" tabindex="-1"></a><span class="fu">rbind</span>(my_data_frame, new_obs)</span>
+<span id="cb382-4"><a href="dataframe.html#cb382-4" tabindex="-1"></a><span class="co">#&gt;   animal year weight height condition healthy</span></span>
+<span id="cb382-5"><a href="dataframe.html#cb382-5" tabindex="-1"></a><span class="co">#&gt; 1  sheep 2019    110    2.2 excellent    TRUE</span></span>
+<span id="cb382-6"><a href="dataframe.html#cb382-6" tabindex="-1"></a><span class="co">#&gt; 2  sheep 2020    120    2.4      good    TRUE</span></span>
+<span id="cb382-7"><a href="dataframe.html#cb382-7" tabindex="-1"></a><span class="co">#&gt; 3  sheep 2021    140    2.7      &lt;NA&gt;    TRUE</span></span>
+<span id="cb382-8"><a href="dataframe.html#cb382-8" tabindex="-1"></a><span class="co">#&gt; 4    pig 2019     NA    2.0 excellent    TRUE</span></span>
+<span id="cb382-9"><a href="dataframe.html#cb382-9" tabindex="-1"></a><span class="co">#&gt; 5    pig 2020    300    2.1      good    TRUE</span></span>
+<span id="cb382-10"><a href="dataframe.html#cb382-10" tabindex="-1"></a><span class="co">#&gt; 6    pig 2021    800    2.3   average   FALSE</span></span>
+<span id="cb382-11"><a href="dataframe.html#cb382-11" tabindex="-1"></a><span class="co">#&gt; 7    pig 2018    200    1.9 excellent    TRUE</span></span></code></pre></div>
 <p>To add an additional variable to the existing data frame, you just need to use the <code>$</code> operator to name the new variable and use the <code>&lt;-</code> operator to assign values to the new variable.</p>
 <div class="sourceCode" id="cb383"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb383-1"><a href="dataframe.html#cb383-1" tabindex="-1"></a>my_data_frame<span class="sc">$</span>age <span class="ot">&lt;-</span> my_data_frame<span class="sc">$</span>year <span class="sc">-</span> <span class="dv">2015</span></span>
 <span id="cb383-2"><a href="dataframe.html#cb383-2" tabindex="-1"></a>my_data_frame</span>
@@ -1171,7 +1173,7 @@ gitbook.start({
     "size": 2
   },
   "edit": {
-    "link": "https://github.com/yangfengstat/r02pro_source/edit/main/04.03_Data_Frame.Rmd",
+    "link": "https://github.com/r02pro/r02pro_source/edit/main/04.03_Data_Frame.Rmd",
     "text": "Edit"
   },
   "history": {
