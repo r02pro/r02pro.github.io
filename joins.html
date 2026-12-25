@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -922,7 +922,7 @@ div.csl-indent {
 <span id="cb777-11"><a href="joins.html#cb777-11" tabindex="-1"></a>         <span class="at">HDI_description =</span> <span class="fu">c</span>(<span class="st">&quot;below 0.549&quot;</span>,</span>
 <span id="cb777-12"><a href="joins.html#cb777-12" tabindex="-1"></a>                             <span class="st">&quot;between 0.550–0.699&quot;</span>,</span>
 <span id="cb777-13"><a href="joins.html#cb777-13" tabindex="-1"></a>                             <span class="st">&quot;between 0.700–0.799&quot;</span>))</span></code></pre></div>
-<p>Here, <code>top_pop</code> is a tibble of the top 5 countries with the highest population in 2008. <code>HDI_cate_dict</code> is a tibble that provides the description of the Human Development Index (HDI) categories.</p>
+<p>Here, <code>top_pop</code> is a tibble of the top 3 countries with the highest population in 2008. <code>HDI_cate_dict</code> is a tibble that provides the description of the Human Development Index (HDI) categories.</p>
 <p>It is clear that the two tibbles share a variable named <code>HDI_category</code>. It could be interesting to join the two tibbles into a single one by including all variables while matching the values of <code>HDI_category</code>. The bridging variable <code>HDI_category</code> is usually called the <strong>key</strong> to the joining operation.</p>
 <p>Next, we will discuss several different join operations between <code>top_pop</code> and <code>HDI_cate_dict</code>, with the key being <code>HDI_category</code>.</p>
 <div id="inner-join" class="section level3 hasAnchor" number="8.7.1">
@@ -952,7 +952,7 @@ div.csl-indent {
 <span id="cb779-8"><a href="joins.html#cb779-8" tabindex="-1"></a><span class="co">#&gt; 3 United States     306000 very high    &lt;NA&gt;               </span></span>
 <span id="cb779-9"><a href="joins.html#cb779-9" tabindex="-1"></a><span class="co">#&gt; 4 Indonesia         239000 medium       between 0.550–0.699</span></span>
 <span id="cb779-10"><a href="joins.html#cb779-10" tabindex="-1"></a><span class="co">#&gt; 5 Brazil            194000 high         between 0.700–0.799</span></span></code></pre></div>
-<p>As you can see from the result, all rows in <code>top_pop</code> are kept, even though United States doesn’t have a matching observation in <code>HDI_cate_dict</code> for the variable <code>HDI_category</code>. In this case, the corresponding value for <code>HDI_description</code> is <code>NA</code>.</p>
+<p>As you can see from the result, all rows in <code>top_pop</code> is kept, even though United States doesn’t have a matching observation in <code>HDI_cate_dict</code> for the variable <code>HDI_category</code>. In this case, the corresponding value for <code>HDI_description</code> is <code>NA</code>.</p>
 </div>
 <div id="right-join" class="section level3 hasAnchor" number="8.7.3">
 <h3><span class="header-section-number">8.7.3</span> Right Join<a href="joins.html#right-join" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -967,7 +967,7 @@ div.csl-indent {
 <span id="cb780-8"><a href="joins.html#cb780-8" tabindex="-1"></a><span class="co">#&gt; 3 Indonesia     239000 medium       between 0.550–0.699</span></span>
 <span id="cb780-9"><a href="joins.html#cb780-9" tabindex="-1"></a><span class="co">#&gt; 4 Brazil        194000 high         between 0.700–0.799</span></span>
 <span id="cb780-10"><a href="joins.html#cb780-10" tabindex="-1"></a><span class="co">#&gt; 5 &lt;NA&gt;              NA low          below 0.549</span></span></code></pre></div>
-<p>As you can see from the result, all rows in <code>HDI_cate_dict</code> are kept, even though there aren’t any matching observations in <code>top_pop</code> for <code>HDI_category == "low"</code>. In this case, the corresponding values for <code>country</code> and <code>population</code> are <code>NA</code>.</p>
+<p>As you can see from the result, all rows in <code>HDI_cate_dict</code> is kept, even though there aren’t any matching observations in <code>top_pop</code> for <code>HDI_category == "low"</code>. In this case, the corresponding values for <code>country</code> and <code>population</code> are <code>NA</code>.</p>
 </div>
 <div id="full-join" class="section level3 hasAnchor" number="8.7.4">
 <h3><span class="header-section-number">8.7.4</span> Full Join<a href="joins.html#full-join" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1119,7 +1119,7 @@ Rows in <code>tb1</code> without matching keys in <code>tb2</code>
 <li>Perform an anti join between <code>d1</code> and <code>d2</code> by the key <code>bsmt_ht</code>. What are the rows and columns in the final output?</li>
 <li>Define <code>d2_new</code> by adding a new column to <code>d2</code> called <code>height_code</code> with values 1, 2, 3, and 4 corresponding to <code>"Excellent"</code>, <code>"Good"</code>, <code>"Average"</code>, and <code>"Poor"</code> in <code>bsmt_ht</code>, respectively. Perform an inner join between <code>d1</code> and <code>d2_new</code> by <code>bsmt_ht</code>. Does adding this new column affect the join results?</li>
 <li>Define <code>d1_filter</code> by filtering <code>d1</code> to only include rows where <code>bsmt_area</code> is between 600 and 800. Perform a left join between <code>d1_filter</code> and <code>d2</code> by <code>bsmt_ht</code>. How many rows in the joined dataset come from <code>d2</code>?</li>
-<li>Define <code>d1_na</code> by replacing <code>bsmt_ht</code> in the first row of <code>d1</code> with <code>NA</code>.
+<li>Defined <code>d1_na</code> by replacing <code>bsmt_ht</code> in the first row of <code>d1</code> with <code>NA</code>.
 Perform a full join between <code>d1_na</code> and <code>d2</code> by <code>bsmt_ht</code>. How does this missing value affect the join result?</li>
 <li>Add a row in <code>d2</code> with <code>bsmt_ht</code> = <code>"Very Good"</code> and <code>height = "95-99 inches"</code>. Perform an anti join between <code>d1</code> and the updated <code>d2</code> by <code>bsmt_ht</code>. Explain which rows are retained in the output and why.</li>
 </ol>

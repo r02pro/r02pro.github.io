@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -913,7 +913,7 @@ div.csl-indent {
 <div class="sourceCode" id="cb785"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb785-1"><a href="set-operations-datasets.html#cb785-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb785-2"><a href="set-operations-datasets.html#cb785-2" tabindex="-1"></a>df1 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="at">value =</span> <span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;C&quot;</span>))</span>
 <span id="cb785-3"><a href="set-operations-datasets.html#cb785-3" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>), <span class="at">value =</span> <span class="fu">c</span>(<span class="st">&quot;B&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;D&quot;</span>))</span></code></pre></div>
-<p>After loading the <strong>dplyr</strong> package, you can see a message “The following objects are masked from ‘package:base’: intersect, setdiff, setequal, union”. Indeed, we have the same functions in base R and it is important to distinguish them from the ones in the <strong>dplyr</strong> package. To ensure you are using the desired version, you can use <code>dplyr::intersect()</code> and <code>base::intersect()</code>, respectively.</p>
+<p>After loading the <strong>dplyr</strong> package, you can see a warning message “The following objects are masked from ‘package:base’: intersect, setdiff, setequal, union”. Indeed, we have the same functions in base R and it is important to distinguish them from the ones in the <strong>dplyr</strong> package. To ensure you are using the desired version, you can use <code>dplyr::intersect()</code> and <code>base::intersect()</code>, respectively.</p>
 <div id="intersectx-y" class="section level3 hasAnchor" number="8.8.1">
 <h3><span class="header-section-number">8.8.1</span> <code>intersect(x, y)</code><a href="set-operations-datasets.html#intersectx-y" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The <code>intersect(x, y)</code> function finds all rows that appear in both <code>x</code> and <code>y</code>. This is useful for identifying the common elements between two data frames.</p>
@@ -977,7 +977,7 @@ div.csl-indent {
 <span id="cb790-5"><a href="set-operations-datasets.html#cb790-5" tabindex="-1"></a><span class="co">#&gt;   &lt;dbl&gt; &lt;chr&gt;</span></span>
 <span id="cb790-6"><a href="set-operations-datasets.html#cb790-6" tabindex="-1"></a><span class="co">#&gt; 1     1 A    </span></span>
 <span id="cb790-7"><a href="set-operations-datasets.html#cb790-7" tabindex="-1"></a><span class="co">#&gt; 2     4 D</span></span></code></pre></div>
-<p>This function (available in <strong>dplyr</strong> 1.1.0 and later) returns rows that are unique to each data frame.</p>
+<p>This custom function returns rows that are unique to each data frame.</p>
 </div>
 <div id="setequalx-y" class="section level3 hasAnchor" number="8.8.6">
 <h3><span class="header-section-number">8.8.6</span> <code>setequal(x, y)</code><a href="set-operations-datasets.html#setequalx-y" class="anchor-section" aria-label="Anchor link to header"></a></h3>

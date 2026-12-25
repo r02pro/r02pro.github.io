@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -1072,9 +1072,9 @@ Let’s see a few examples for computing the quantiles.</p>
 <h3><span class="header-section-number">11.1.5</span> Random Number Generator<a href="normal-distribution.html#rng" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Lastly, to generate random numbers from normal distributions, you can use the function <code>rnorm(n, mean, sd)</code> , with the argument <code>n</code> represents the number of random numbers to generate, the arguments <code>mean</code> and <code>sd</code> are the mean and standard deviation of the normal distribution you would like to generate from, respectively. Again, if you only supply the argument <code>n</code>, you will be generating random numbers from <span class="math inline">\(N(0,1)\)</span>.</p>
 <div class="sourceCode" id="cb871"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb871-1"><a href="normal-distribution.html#cb871-1" tabindex="-1"></a><span class="fu">rnorm</span>(<span class="dv">3</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>) <span class="co">#generate 3 random numbers from N(0, 1)</span></span>
-<span id="cb871-2"><a href="normal-distribution.html#cb871-2" tabindex="-1"></a><span class="co">#&gt; [1] -0.045182945 -0.002334968 -0.430997040</span></span>
+<span id="cb871-2"><a href="normal-distribution.html#cb871-2" tabindex="-1"></a><span class="co">#&gt; [1] -0.4260306 -0.1418568  0.8657616</span></span>
 <span id="cb871-3"><a href="normal-distribution.html#cb871-3" tabindex="-1"></a><span class="fu">rnorm</span>(<span class="dv">3</span>) <span class="co">#generate another 3 random numbers from N(0,1)</span></span>
-<span id="cb871-4"><a href="normal-distribution.html#cb871-4" tabindex="-1"></a><span class="co">#&gt; [1] -1.125335 -1.967287  0.686685</span></span></code></pre></div>
+<span id="cb871-4"><a href="normal-distribution.html#cb871-4" tabindex="-1"></a><span class="co">#&gt; [1] -1.5707314  1.7314732 -0.1949418</span></span></code></pre></div>
 <p>Since you are generating random numbers, the results may be different each time. In many applications, however, you may want to make the results reproducible. To do this, you can set random seed using the function <code>set.seed()</code> before generating the random numbers. Let’s see the following example.</p>
 <div class="sourceCode" id="cb872"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb872-1"><a href="normal-distribution.html#cb872-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">0</span>)</span>
 <span id="cb872-2"><a href="normal-distribution.html#cb872-2" tabindex="-1"></a><span class="fu">rnorm</span>(<span class="dv">3</span>) </span>

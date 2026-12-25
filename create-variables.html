@@ -4,20 +4,20 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>8.4 Create New Variables via mutate() | R Programming: Zero to Pro</title>
-  <meta name="description" content="8.4 Create New Variables via mutate() | R Programming: Zero to Pro" />
+  <title>8.4 Create New Variables via mutate() and transmute() | R Programming: Zero to Pro</title>
+  <meta name="description" content="8.4 Create New Variables via mutate() and transmute() | R Programming: Zero to Pro" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="8.4 Create New Variables via mutate() | R Programming: Zero to Pro" />
+  <meta property="og:title" content="8.4 Create New Variables via mutate() and transmute() | R Programming: Zero to Pro" />
   <meta property="og:type" content="book" />
   
-  <meta property="og:description" content="8.4 Create New Variables via mutate() | R Programming: Zero to Pro" />
+  <meta property="og:description" content="8.4 Create New Variables via mutate() and transmute() | R Programming: Zero to Pro" />
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="8.4 Create New Variables via mutate() | R Programming: Zero to Pro" />
+  <meta name="twitter:title" content="8.4 Create New Variables via mutate() and transmute() | R Programming: Zero to Pro" />
   
-  <meta name="twitter:description" content="8.4 Create New Variables via mutate() | R Programming: Zero to Pro" />
+  <meta name="twitter:description" content="8.4 Create New Variables via mutate() and transmute() | R Programming: Zero to Pro" />
   
 
 <meta name="author" content="Yang Feng" />
@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -907,7 +907,7 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 <div id="create-variables" class="section level2 hasAnchor" number="8.4">
-<h2><span class="header-section-number">8.4</span> Create New Variables via mutate()<a href="create-variables.html#create-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<h2><span class="header-section-number">8.4</span> Create New Variables via mutate() and transmute()<a href="create-variables.html#create-variables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>You are now an expert in filtering observations (Section <a href="filter-observations.html#filter-observations">8.1</a>), selecting, renaming &amp; reordering variables (Section <a href="select-variables.html#select-variables">8.2</a>), and reordering observations (Section <a href="reorder-observations.html#reorder-observations">8.3</a>). In many applications, you may want to <strong>create new variables</strong> as functions of the existing ones. In this section, we will learn how to do this using the <strong>dplyr</strong> package.</p>
 <p>Let’s say you want to compute the total GDP for each country in the <code>gm</code> data set. To highlight the useful columns, we first use <code>select()</code> to select the <code>country</code>, <code>year</code>, <code>population</code>, and <code>GDP_per_capita</code>. Then, use the <code>mutate()</code> function to add a new variable named <code>total_GDP</code> with the value <code>GDP_per_capita * population</code> to the end.</p>
 <div class="sourceCode" id="cb766"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb766-1"><a href="create-variables.html#cb766-1" tabindex="-1"></a><span class="fu">library</span>(r02pro)</span>
@@ -982,27 +982,26 @@ div.csl-indent {
 <span id="cb769-17"><a href="create-variables.html#cb769-17" tabindex="-1"></a><span class="co">#&gt;  9 Antigua and Barb…  2008       86.7         15.4        144               14.8</span></span>
 <span id="cb769-18"><a href="create-variables.html#cb769-18" tabindex="-1"></a><span class="co">#&gt; 10 Australia          2008    21800           53.3        192               14.8</span></span>
 <span id="cb769-19"><a href="create-variables.html#cb769-19" tabindex="-1"></a><span class="co">#&gt; # ℹ 226 more rows</span></span></code></pre></div>
-<p>The <code>mutate()</code> function is very powerful in creating new variables. However, if you only want to keep the newly created variables, you can add the argument <code>.keep = "none"</code>. (In older code, you may see the function <code>transmute()</code> used for the same purpose; it is now superseded by <code>mutate(.keep = "none")</code>.)</p>
+<p>The <code>mutate()</code> function is very powerful in creating new variables. However, if you only want to keep the newly created variables, you can use the <code>transmute()</code> function.</p>
 <div class="sourceCode" id="cb770"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb770-1"><a href="create-variables.html#cb770-1" tabindex="-1"></a>gm <span class="sc">%&gt;%</span></span>
 <span id="cb770-2"><a href="create-variables.html#cb770-2" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2008</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb770-3"><a href="create-variables.html#cb770-3" tabindex="-1"></a>  <span class="fu">select</span>(country, year, population, GDP_per_capita) <span class="sc">%&gt;%</span></span>
-<span id="cb770-4"><a href="create-variables.html#cb770-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">GDP_rank =</span> <span class="fu">rank</span>(GDP_per_capita),</span>
-<span id="cb770-5"><a href="create-variables.html#cb770-5" tabindex="-1"></a>         <span class="at">GDP_per_capita_ave =</span> <span class="fu">mean</span>(GDP_per_capita, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb770-6"><a href="create-variables.html#cb770-6" tabindex="-1"></a>         <span class="at">.keep =</span> <span class="st">&quot;none&quot;</span>)</span>
-<span id="cb770-7"><a href="create-variables.html#cb770-7" tabindex="-1"></a><span class="co">#&gt; # A tibble: 236 × 2</span></span>
-<span id="cb770-8"><a href="create-variables.html#cb770-8" tabindex="-1"></a><span class="co">#&gt;    GDP_rank GDP_per_capita_ave</span></span>
-<span id="cb770-9"><a href="create-variables.html#cb770-9" tabindex="-1"></a><span class="co">#&gt;       &lt;dbl&gt;              &lt;dbl&gt;</span></span>
-<span id="cb770-10"><a href="create-variables.html#cb770-10" tabindex="-1"></a><span class="co">#&gt;  1        9               14.8</span></span>
-<span id="cb770-11"><a href="create-variables.html#cb770-11" tabindex="-1"></a><span class="co">#&gt;  2       85               14.8</span></span>
-<span id="cb770-12"><a href="create-variables.html#cb770-12" tabindex="-1"></a><span class="co">#&gt;  3       78               14.8</span></span>
-<span id="cb770-13"><a href="create-variables.html#cb770-13" tabindex="-1"></a><span class="co">#&gt;  4      175               14.8</span></span>
-<span id="cb770-14"><a href="create-variables.html#cb770-14" tabindex="-1"></a><span class="co">#&gt;  5      171               14.8</span></span>
-<span id="cb770-15"><a href="create-variables.html#cb770-15" tabindex="-1"></a><span class="co">#&gt;  6      139               14.8</span></span>
-<span id="cb770-16"><a href="create-variables.html#cb770-16" tabindex="-1"></a><span class="co">#&gt;  7       67               14.8</span></span>
-<span id="cb770-17"><a href="create-variables.html#cb770-17" tabindex="-1"></a><span class="co">#&gt;  8      138               14.8</span></span>
-<span id="cb770-18"><a href="create-variables.html#cb770-18" tabindex="-1"></a><span class="co">#&gt;  9      144               14.8</span></span>
-<span id="cb770-19"><a href="create-variables.html#cb770-19" tabindex="-1"></a><span class="co">#&gt; 10      192               14.8</span></span>
-<span id="cb770-20"><a href="create-variables.html#cb770-20" tabindex="-1"></a><span class="co">#&gt; # ℹ 226 more rows</span></span></code></pre></div>
+<span id="cb770-4"><a href="create-variables.html#cb770-4" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">GDP_rank =</span> <span class="fu">rank</span>(GDP_per_capita),</span>
+<span id="cb770-5"><a href="create-variables.html#cb770-5" tabindex="-1"></a>            <span class="at">GDP_per_capita_ave =</span> <span class="fu">mean</span>(GDP_per_capita, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb770-6"><a href="create-variables.html#cb770-6" tabindex="-1"></a><span class="co">#&gt; # A tibble: 236 × 2</span></span>
+<span id="cb770-7"><a href="create-variables.html#cb770-7" tabindex="-1"></a><span class="co">#&gt;    GDP_rank GDP_per_capita_ave</span></span>
+<span id="cb770-8"><a href="create-variables.html#cb770-8" tabindex="-1"></a><span class="co">#&gt;       &lt;dbl&gt;              &lt;dbl&gt;</span></span>
+<span id="cb770-9"><a href="create-variables.html#cb770-9" tabindex="-1"></a><span class="co">#&gt;  1        9               14.8</span></span>
+<span id="cb770-10"><a href="create-variables.html#cb770-10" tabindex="-1"></a><span class="co">#&gt;  2       85               14.8</span></span>
+<span id="cb770-11"><a href="create-variables.html#cb770-11" tabindex="-1"></a><span class="co">#&gt;  3       78               14.8</span></span>
+<span id="cb770-12"><a href="create-variables.html#cb770-12" tabindex="-1"></a><span class="co">#&gt;  4      175               14.8</span></span>
+<span id="cb770-13"><a href="create-variables.html#cb770-13" tabindex="-1"></a><span class="co">#&gt;  5      171               14.8</span></span>
+<span id="cb770-14"><a href="create-variables.html#cb770-14" tabindex="-1"></a><span class="co">#&gt;  6      139               14.8</span></span>
+<span id="cb770-15"><a href="create-variables.html#cb770-15" tabindex="-1"></a><span class="co">#&gt;  7       67               14.8</span></span>
+<span id="cb770-16"><a href="create-variables.html#cb770-16" tabindex="-1"></a><span class="co">#&gt;  8      138               14.8</span></span>
+<span id="cb770-17"><a href="create-variables.html#cb770-17" tabindex="-1"></a><span class="co">#&gt;  9      144               14.8</span></span>
+<span id="cb770-18"><a href="create-variables.html#cb770-18" tabindex="-1"></a><span class="co">#&gt; 10      192               14.8</span></span>
+<span id="cb770-19"><a href="create-variables.html#cb770-19" tabindex="-1"></a><span class="co">#&gt; # ℹ 226 more rows</span></span></code></pre></div>
 <div id="exercises-57" class="section level3 hasAnchor" number="8.4.1">
 <h3><span class="header-section-number">8.4.1</span> Exercises<a href="create-variables.html#exercises-57" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Using the <code>ahp</code> dataset and the pipe operator for the following exercises.</p>
