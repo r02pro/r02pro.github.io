@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-24" />
+<meta name="date" content="2026-12-25" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -926,7 +926,7 @@ div.csl-indent {
 <span id="cb534-3"><a href="aes-local-map.html#cb534-3" tabindex="-1"></a>                           <span class="at">y =</span> cholesterol,</span>
 <span id="cb534-4"><a href="aes-local-map.html#cb534-4" tabindex="-1"></a>                           <span class="at">color =</span> gender))</span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-548-1.png" alt="" width="576" /></p>
-<p>From this figure, we can clearly see that different genders are shown in distinct colors. Also, for the same value of <code>sugar</code>, it appears that the value of <code>cholestrol</code> could be a bit smaller for male than that for female. In addition, <code>ggplot()</code> automatically created a legend to show the correspondence between the genders and colors.</p>
+<p>From this figure, we can clearly see that different genders are shown in distinct colors. Also, for the same value of <code>sugar</code>, it appears that the value of <code>cholesterol</code> could be a bit smaller for male than that for female. In addition, <code>ggplot()</code> automatically created a legend to show the correspondence between the genders and colors.</p>
 <p>Can we map a continuous variable to the color aesthetic? The answer is positive.</p>
 <div class="sourceCode" id="cb535"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb535-1"><a href="aes-local-map.html#cb535-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004) <span class="sc">+</span> </span>
 <span id="cb535-2"><a href="aes-local-map.html#cb535-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> sugar, </span>
@@ -946,12 +946,12 @@ div.csl-indent {
 <span id="cb536-8"><a href="aes-local-map.html#cb536-8" tabindex="-1"></a><span class="co">#&gt; (`geom_point()`).</span></span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-549-1.png" alt="" width="576" /></p>
 <p>You can see from the plot that the sizes of the points are now different according to the <code>gender</code>.</p>
-<p>To alleviate the overplotting issue, we added a <strong>contant-valued aesthetic</strong> <code>alpha = 0.5</code> to the <code>geom_point()</code> function, making all points more transparent. Please pay close attention to the location where we put the argument:</p>
+<p>To alleviate the overplotting issue, we added a <strong>constant-valued aesthetic</strong> <code>alpha = 0.5</code> to the <code>geom_point()</code> function, making all points more transparent. Please pay close attention to the location where we put the argument:</p>
 <ol style="list-style-type: decimal">
-<li>Contant-Valued Aesthetic: the aesthetic specification is put inside the <code>geom_point()</code> function.</li>
+<li>Constant-Valued Aesthetic: the aesthetic specification is put inside the <code>geom_point()</code> function.</li>
 <li>Local Aesthetics Mapping: the aesthetic mapping is put inside the <code>aes()</code> function, which is itself an argument of the <code>geom_point()</code> function.</li>
 </ol>
-<p>There is a warning message: “Using size for a discrete variable is not advised.” The reason is that different sizes may implicitly indicate a particular ordering of the groups, which are usually not clear for a discrete variable.</p>
+<p>Besides the warning about missing values, there is a warning message: “Using size for a discrete variable is not advised.” The reason is that different sizes may implicitly indicate a particular ordering of the groups, which are usually not clear for a discrete variable.</p>
 <p>Now, let’s try to map a continuous variable <code>BMI</code> to the size aesthetic.</p>
 <div class="sourceCode" id="cb537"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb537-1"><a href="aes-local-map.html#cb537-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004) <span class="sc">+</span> </span>
 <span id="cb537-2"><a href="aes-local-map.html#cb537-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> sugar, </span>
@@ -972,8 +972,14 @@ div.csl-indent {
 <div class="sourceCode" id="cb539"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb539-1"><a href="aes-local-map.html#cb539-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004) <span class="sc">+</span> </span>
 <span id="cb539-2"><a href="aes-local-map.html#cb539-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> sugar, </span>
 <span id="cb539-3"><a href="aes-local-map.html#cb539-3" tabindex="-1"></a>                           <span class="at">y =</span> cholesterol,</span>
-<span id="cb539-4"><a href="aes-local-map.html#cb539-4" tabindex="-1"></a>                           <span class="at">shape =</span> BMI))</span></code></pre></div>
-<p>You will see an error message: “A continuous variable can not be mapped to shape”. This is because shape is of a discrete nature in the sense that different shapes have no natural ordering and the number of possible shapes is finite where the continuous variable could take infinitely many different values.</p>
+<span id="cb539-4"><a href="aes-local-map.html#cb539-4" tabindex="-1"></a>                           <span class="at">shape =</span> BMI))</span>
+<span id="cb539-5"><a href="aes-local-map.html#cb539-5" tabindex="-1"></a><span class="co">#&gt; Error in `geom_point()`:</span></span>
+<span id="cb539-6"><a href="aes-local-map.html#cb539-6" tabindex="-1"></a><span class="co">#&gt; ! Problem while computing aesthetics.</span></span>
+<span id="cb539-7"><a href="aes-local-map.html#cb539-7" tabindex="-1"></a><span class="co">#&gt; ℹ Error occurred in the 1st layer.</span></span>
+<span id="cb539-8"><a href="aes-local-map.html#cb539-8" tabindex="-1"></a><span class="co">#&gt; Caused by error in `scale_f()`:</span></span>
+<span id="cb539-9"><a href="aes-local-map.html#cb539-9" tabindex="-1"></a><span class="co">#&gt; ! A continuous variable cannot be mapped to the shape aesthetic.</span></span>
+<span id="cb539-10"><a href="aes-local-map.html#cb539-10" tabindex="-1"></a><span class="co">#&gt; ℹ Choose a different aesthetic or use `scale_shape_binned()`.</span></span></code></pre></div>
+<p>You will see an error message, saying that a continuous variable cannot be mapped to the shape aesthetic. This is because shape is of a discrete nature in the sense that different shapes have no natural ordering and the number of possible shapes is finite where the continuous variable could take infinitely many different values.</p>
 <p><strong><em>d. Multiple Aesthetic Mappings</em></strong></p>
 <p>Just like Constant Valued Aesthetics, you can have multiple aesthetic mappings in ggplot, which can involve multiple mapped variables.</p>
 <div class="sourceCode" id="cb540"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb540-1"><a href="aes-local-map.html#cb540-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004) <span class="sc">+</span> </span>
@@ -1003,8 +1009,8 @@ div.csl-indent {
 <span id="cb542-3"><a href="aes-local-map.html#cb542-3" tabindex="-1"></a>                           <span class="at">y =</span> cholesterol,</span>
 <span id="cb542-4"><a href="aes-local-map.html#cb542-4" tabindex="-1"></a>                           <span class="at">color =</span> continent))</span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-555-1.png" alt="" width="576" /></p>
-<p>The plot shows us the Africa countries in general have a lower value of <code>sugar</code> as well as a small value of <code>cholestrol</code>. On the other hand, the American and European countries have large values of <code>sugar</code> and <code>cholestrol</code>.</p>
-<p>You may noticed that this is a level <code>NA</code> for the continent due to missing values. To address this issue, you can use the <code>remove_missing()</code> function to remove observations with a missing value of <code>continent</code>.</p>
+<p>The plot shows us the Africa countries in general have a lower value of <code>sugar</code> as well as a small value of <code>cholesterol</code>. On the other hand, the American and European countries have large values of <code>sugar</code> and <code>cholesterol</code>.</p>
+<p>You may have noticed that there is a level <code>NA</code> for the continent due to missing values. To address this issue, you can use the <code>remove_missing()</code> function to remove observations with a missing value of <code>continent</code>.</p>
 <div class="sourceCode" id="cb543"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb543-1"><a href="aes-local-map.html#cb543-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> <span class="fu">remove_missing</span>(gm2004, <span class="at">vars =</span> <span class="st">&quot;continent&quot;</span>)) <span class="sc">+</span> </span>
 <span id="cb543-2"><a href="aes-local-map.html#cb543-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> sugar, </span>
 <span id="cb543-3"><a href="aes-local-map.html#cb543-3" tabindex="-1"></a>                           <span class="at">y =</span> cholesterol,</span>

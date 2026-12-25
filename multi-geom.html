@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-24" />
+<meta name="date" content="2026-12-25" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -969,7 +969,7 @@ div.csl-indent {
 <span id="cb603-13"><a href="multi-geom.html#cb603-13" tabindex="-1"></a><span class="co">#&gt; `geom_smooth()` using method = &#39;loess&#39; and formula = &#39;y ~ x&#39;</span></span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-615-1.png" alt="" width="576" /></p>
 <p>Now, let’s see an example of combining the scatterplot with the line plot using the <code>sahp</code> dataset. Let’s focus on the houses that were sold before 2007.</p>
-<div class="sourceCode" id="cb604"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb604-1"><a href="multi-geom.html#cb604-1" tabindex="-1"></a>sahp_2006 <span class="ot">&lt;-</span> sahp[<span class="fu">format</span>(sahp<span class="sc">$</span>dt_sold, <span class="st">&quot;%Y&quot;</span>) <span class="sc">&lt;</span> <span class="dv">2007</span>, ] <span class="co">#all houses sold before 2007</span></span>
+<div class="sourceCode" id="cb604"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb604-1"><a href="multi-geom.html#cb604-1" tabindex="-1"></a>sahp_2006 <span class="ot">&lt;-</span> sahp[<span class="fu">as.numeric</span>(<span class="fu">format</span>(sahp<span class="sc">$</span>dt_sold, <span class="st">&quot;%Y&quot;</span>)) <span class="sc">&lt;</span> <span class="dv">2007</span>, ] <span class="co">#all houses sold before 2007</span></span>
 <span id="cb604-2"><a href="multi-geom.html#cb604-2" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> sahp_2006) <span class="sc">+</span> </span>
 <span id="cb604-3"><a href="multi-geom.html#cb604-3" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> dt_sold, </span>
 <span id="cb604-4"><a href="multi-geom.html#cb604-4" tabindex="-1"></a>                          <span class="at">y =</span> sale_price))</span></code></pre></div>
@@ -1038,13 +1038,13 @@ div.csl-indent {
 <span id="cb611-6"><a href="multi-geom.html#cb611-6" tabindex="-1"></a>  <span class="fu">geom_smooth</span>()</span>
 <span id="cb611-7"><a href="multi-geom.html#cb611-7" tabindex="-1"></a><span class="co">#&gt; `geom_smooth()` using method = &#39;loess&#39; and formula = &#39;y ~ x&#39;</span></span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-623-1.png" alt="" width="576" /></p>
-<p>Here, the global aesthetic mapping <code>color = gender</code> is first passed to both <code>geom_point()</code> and <code>geom_smooth()</code>. However, since there is a local aesthetic mapping for color (<code>color = continent</code>) in <code>geom_point()</code>, the local aesthetic mapping will <strong>overwrite</strong> the global one, resulting countries in different continents having different colors. Note that the legend may look a bit weird as it contains a mix of values for continent and gender under the name gender. This is an artifact of the <code>ggplot</code> implementation. As a result, it is recommended to avoid this kind of overwriting behavior.</p>
+<p>Here, the global aesthetic mapping <code>color = gender</code> is first passed to both <code>geom_point()</code> and <code>geom_smooth()</code>. However, since there is a local aesthetic mapping for color (<code>color = continent</code>) in <code>geom_point()</code>, the local aesthetic mapping will <strong>overwrite</strong> the global one, resulting countries in different continents having different colors. Note that the legend may look a bit weird as it contains a mix of values for continent and gender under a single title. This is an artifact of the <code>ggplot</code> implementation. As a result, it is recommended to avoid this kind of overwriting behavior.</p>
 </div>
 <div id="no-global-constant-valued-aesthetics" class="section level4 hasAnchor" number="6.7.2.3">
 <h4><span class="header-section-number">6.7.2.3</span> No Global Constant-Valued Aesthetics<a href="multi-geom.html#no-global-constant-valued-aesthetics" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>Let’s review the difference between the Constant-Valued Aesthetic and the Global Aesthetic Mapping.</p>
 <ul>
-<li>The constant-valued aesthetic sets the aesthetic value for all points/lines on the graph (for example, <code>color = red</code> will make all points red) for a single geom. It doesn’t interfere with the other geoms.</li>
+<li>The constant-valued aesthetic sets the aesthetic value for all points/lines on the graph (for example, <code>color = "red"</code> will make all points red) for a single geom. It doesn’t interfere with the other geoms.</li>
 <li>The global aesthetic mapping is an aesthetic mapping (for example, <code>color = gender</code> will use different colors for different gender values) that will be passed into all available geoms considered in the single plot.</li>
 </ul>
 <p>It is worth noting that we can’t set the constant-valued aesthetic at the global level, i.e.there is no <strong>Global Constant-Valued Aesthetics</strong>. Let’s try to change all the points and lines to purple by adding <code>color = "purple"</code> in <code>ggplot()</code>.</p>
@@ -1054,9 +1054,17 @@ div.csl-indent {
 <span id="cb612-4"><a href="multi-geom.html#cb612-4" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">&quot;purple&quot;</span>) <span class="sc">+</span> </span>
 <span id="cb612-5"><a href="multi-geom.html#cb612-5" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
 <span id="cb612-6"><a href="multi-geom.html#cb612-6" tabindex="-1"></a>  <span class="fu">geom_smooth</span>()</span>
-<span id="cb612-7"><a href="multi-geom.html#cb612-7" tabindex="-1"></a><span class="co">#&gt; `geom_smooth()` using method = &#39;loess&#39; and formula = &#39;y ~ x&#39;</span></span></code></pre></div>
+<span id="cb612-7"><a href="multi-geom.html#cb612-7" tabindex="-1"></a><span class="co">#&gt; Warning in fortify(data, ...): Arguments in `...` must be used.</span></span>
+<span id="cb612-8"><a href="multi-geom.html#cb612-8" tabindex="-1"></a><span class="co">#&gt; ✖ Problematic argument:</span></span>
+<span id="cb612-9"><a href="multi-geom.html#cb612-9" tabindex="-1"></a><span class="co">#&gt; • color = &quot;purple&quot;</span></span>
+<span id="cb612-10"><a href="multi-geom.html#cb612-10" tabindex="-1"></a><span class="co">#&gt; ℹ Did you misspell an argument name?</span></span>
+<span id="cb612-11"><a href="multi-geom.html#cb612-11" tabindex="-1"></a><span class="co">#&gt; `geom_smooth()` using method = &#39;loess&#39; and formula = &#39;y ~ x&#39;</span></span>
+<span id="cb612-12"><a href="multi-geom.html#cb612-12" tabindex="-1"></a><span class="co">#&gt; Warning: Removed 128 rows containing non-finite outside the scale range</span></span>
+<span id="cb612-13"><a href="multi-geom.html#cb612-13" tabindex="-1"></a><span class="co">#&gt; (`stat_smooth()`).</span></span>
+<span id="cb612-14"><a href="multi-geom.html#cb612-14" tabindex="-1"></a><span class="co">#&gt; Warning: Removed 128 rows containing missing values or values outside the scale range</span></span>
+<span id="cb612-15"><a href="multi-geom.html#cb612-15" tabindex="-1"></a><span class="co">#&gt; (`geom_point()`).</span></span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-624-1.png" alt="" width="576" /></p>
-<p>As you can see from the output, the argument <code>color = "purple"</code> was ignored during the plotting process. To achieve this, you need to use <code>color = "purple"</code> as constant-valued aesthetics for both geoms as below.</p>
+<p>As you can see from the output, the argument <code>color = "purple"</code> was ignored during the plotting process, and the first warning message says so. (The other warnings report the rows with missing values.) To achieve this, you need to use <code>color = "purple"</code> as constant-valued aesthetics for both geoms as below.</p>
 <div class="sourceCode" id="cb613"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb613-1"><a href="multi-geom.html#cb613-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004,</span>
 <span id="cb613-2"><a href="multi-geom.html#cb613-2" tabindex="-1"></a>       <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> sugar,</span>
 <span id="cb613-3"><a href="multi-geom.html#cb613-3" tabindex="-1"></a>                     <span class="at">y =</span> cholesterol)) <span class="sc">+</span> </span>

@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-24" />
+<meta name="date" content="2026-12-25" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -932,17 +932,21 @@ div.csl-indent {
 <span id="cb842-2"><a href="match-pattern.html#cb842-2" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE FALSE  TRUE FALSE FALSE</span></span></code></pre></div>
 <p>The <code>str_detect()</code> function returns a logical vector that reflects whether this is a match. In the rest of this section, we will be focusing on demonstration with <code>str_view()</code>.</p>
 <p><strong><em>b. using wildcards</em></strong></p>
-<p>The period <code>(.)</code> acts as a wildcard, matching <strong>any</strong> single character. This allows for more flexible pattern definitions. For example, to find all variable names that contain the letter <code>"c"</code> followed by any character, you can use the pattern <code>".c"</code>.</p>
+<p>The period <code>(.)</code> acts as a wildcard, matching <strong>any</strong> single character. This allows for more flexible pattern definitions. For example, to find all variable names that contain any character followed by the letter <code>"c"</code>, you can use the pattern <code>".c"</code>.</p>
 <div class="sourceCode" id="cb843"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb843-1"><a href="match-pattern.html#cb843-1" tabindex="-1"></a><span class="fu">str_view</span>(sample_names, <span class="st">&quot;.c&quot;</span>)</span>
 <span id="cb843-2"><a href="match-pattern.html#cb843-2" tabindex="-1"></a><span class="co">#&gt; [4] │ ch&lt;oc&gt;olate&lt;_c&gt;ake</span></span>
 <span id="cb843-3"><a href="match-pattern.html#cb843-3" tabindex="-1"></a><span class="co">#&gt; [5] │ apple&lt;_c&gt;rumble</span></span>
 <span id="cb843-4"><a href="match-pattern.html#cb843-4" tabindex="-1"></a><span class="fu">str_view</span>(sample_names, <span class="st">&quot;._pi.&quot;</span>)</span>
 <span id="cb843-5"><a href="match-pattern.html#cb843-5" tabindex="-1"></a><span class="co">#&gt; [1] │ appl&lt;e_pie&gt;</span></span>
 <span id="cb843-6"><a href="match-pattern.html#cb843-6" tabindex="-1"></a><span class="co">#&gt; [3] │ cherr&lt;y_pie&gt;</span></span></code></pre></div>
-<p>The first pattern <code>".p"</code> represents any character plus the letter c. Note that <code>"cherry_pie"</code> is not a match since it doesn’t have any character before the letter <code>"c"</code>.</p>
+<p>The first pattern <code>".c"</code> represents any character plus the letter c. Note that <code>"cherry_pie"</code> is not a match since it doesn’t have any character before the letter <code>"c"</code>.</p>
 <p>The second pattern <code>"._pi."</code> represents any character plus the string <code>"_pi"</code> plus any character.</p>
 <p><strong><em>c. including anchors</em></strong></p>
-<p>Anchors allow you to specify the position of a match within a string: - <code>^</code> matches the start of a string. - <code>$</code> matches the end of a string.</p>
+<p>Anchors allow you to specify the position of a match within a string:</p>
+<ul>
+<li><code>^</code> matches the start of a string.</li>
+<li><code>$</code> matches the end of a string.</li>
+</ul>
 <p>For example, to find all variable names that start with the letter <code>"c"</code>, you can use the pattern <code>"^c"</code>.</p>
 <div class="sourceCode" id="cb844"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb844-1"><a href="match-pattern.html#cb844-1" tabindex="-1"></a><span class="fu">str_view</span>(sample_names, <span class="st">&quot;^c&quot;</span>)</span>
 <span id="cb844-2"><a href="match-pattern.html#cb844-2" tabindex="-1"></a><span class="co">#&gt; [3] │ &lt;c&gt;herry_pie</span></span>
@@ -1002,7 +1006,7 @@ Matches any character except those within the brackets
 </tr>
 <tr>
 <td style="text-align:left;">
-[a-z] or [:lower:]
+[a-z] or [[:lower:]]
 </td>
 <td style="text-align:left;">
 Matches any lowercase letter
@@ -1010,7 +1014,7 @@ Matches any lowercase letter
 </tr>
 <tr>
 <td style="text-align:left;">
-[A-Z] or [:upper:]
+[A-Z] or [[:upper:]]
 </td>
 <td style="text-align:left;">
 Matches any uppercase letter
@@ -1040,7 +1044,7 @@ Matches any uppercase letter
 <span id="cb846-19"><a href="match-pattern.html#cb846-19" tabindex="-1"></a><span class="co">#&gt; [3] │ &lt;2&gt;b</span></span>
 <span id="cb846-20"><a href="match-pattern.html#cb846-20" tabindex="-1"></a><span class="co">#&gt; [5] │ &lt;d&gt;&lt; &gt;&lt;2&gt;</span></span>
 <span id="cb846-21"><a href="match-pattern.html#cb846-21" tabindex="-1"></a><span class="co">#&gt; [6] │ &lt;d&gt;&lt; &gt;&lt;f&gt;&lt; &gt;&lt; &gt;3</span></span></code></pre></div>
-<p>Here, <code>\\d</code> indicates that as long as the string contains a digit, it will be matched. As a result, <code>"a1"</code>, <code>"2b"</code>, and <code>"33c"</code> are matched. Note that you need to escape the backslash <code>\</code> by using two backslashes <code>\\</code> within R strings.</p>
+<p>Here, <code>\\d</code> indicates that as long as the string contains a digit, it will be matched. As a result, every string except the first one is matched. Note that you need to escape the backslash <code>\</code> by using two backslashes <code>\\</code> within R strings.</p>
 <p><strong><em>b. matching repeated characters</em></strong></p>
 <p>To match a character or group of characters multiple times in a row, you can use quantifiers:</p>
 <table>
@@ -1083,20 +1087,20 @@ Matches any uppercase letter
 <span id="cb847-3"><a href="match-pattern.html#cb847-3" tabindex="-1"></a><span class="fu">str_view</span>(my_str_rep, <span class="st">&quot;b{3}&quot;</span>)       <span class="co"># Matches consecutive three &#39;b&#39;s</span></span>
 <span id="cb847-4"><a href="match-pattern.html#cb847-4" tabindex="-1"></a><span class="co">#&gt; [1] │ &lt;bbb&gt;b</span></span>
 <span id="cb847-5"><a href="match-pattern.html#cb847-5" tabindex="-1"></a><span class="co">#&gt; [3] │ &lt;bbb&gt;</span></span></code></pre></div>
-<p>Here, <code>"b{3}"</code> indicates that the string should contain exactly three <code>"b"</code>s. As a result, <code>"bbbb"</code> and <code>"bbb"</code> are matched.</p>
-<div class="sourceCode" id="cb848"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb848-1"><a href="match-pattern.html#cb848-1" tabindex="-1"></a><span class="fu">str_view</span>(my_str_rep, <span class="st">&quot;[1-9]{9}&quot;</span>)    <span class="co"># Matches a 9-digit number</span></span>
+<p>Here, <code>"b{3}"</code> indicates that the string should contain three <code>"b"</code>s in a row. As a result, <code>"bbbb"</code> and <code>"bbb"</code> are matched (in <code>"bbbb"</code>, the first three <code>"b"</code>s form the match).</p>
+<div class="sourceCode" id="cb848"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb848-1"><a href="match-pattern.html#cb848-1" tabindex="-1"></a><span class="fu">str_view</span>(my_str_rep, <span class="st">&quot;[1-9]{9}&quot;</span>)    <span class="co"># Matches nine digits (1 to 9) in a row</span></span>
 <span id="cb848-2"><a href="match-pattern.html#cb848-2" tabindex="-1"></a><span class="co">#&gt; [6] │ &lt;123456789&gt;</span></span></code></pre></div>
-<p>Here, <code>"[1-9]{9}"</code> indicates that the string should contain exactly nine digits. As a result, <code>"123456789"</code> is matched.</p>
+<p>Here, <code>"[1-9]{9}"</code> indicates that the string should contain nine digits in a row, each between 1 and 9 (note that <code>0</code> is not included). As a result, <code>"123456789"</code> is matched.</p>
 <div class="sourceCode" id="cb849"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb849-1"><a href="match-pattern.html#cb849-1" tabindex="-1"></a><span class="fu">str_view</span>(my_str_rep, <span class="st">&quot;[a-z]{4}&quot;</span>)    <span class="co"># Matches four consecutive lowercase letters</span></span>
 <span id="cb849-2"><a href="match-pattern.html#cb849-2" tabindex="-1"></a><span class="co">#&gt; [1] │ &lt;bbbb&gt;</span></span>
 <span id="cb849-3"><a href="match-pattern.html#cb849-3" tabindex="-1"></a><span class="co">#&gt; [4] │ &lt;abcd&gt;ef</span></span></code></pre></div>
-<p>Here, <code>"[a-z]{4}"</code> indicates that the string should match exactly four consecutive lowercase letters. As a result, <code>"bbbb"</code> and <code>"abcdef"</code> are matched. Note that <code>"bb ee"</code> is not matched due to the space.</p>
-<div class="sourceCode" id="cb850"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb850-1"><a href="match-pattern.html#cb850-1" tabindex="-1"></a><span class="fu">str_view</span>(my_str_rep, <span class="st">&quot;[a-z1-9]{4,}&quot;</span>) <span class="co"># Matches at least four consecutive lowercase letters or digits</span></span>
+<p>Here, <code>"[a-z]{4}"</code> indicates that the string should contain four consecutive lowercase letters. As a result, <code>"bbbb"</code> and <code>"abcdef"</code> are matched. Note that <code>"bb ee"</code> is not matched due to the space.</p>
+<div class="sourceCode" id="cb850"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb850-1"><a href="match-pattern.html#cb850-1" tabindex="-1"></a><span class="fu">str_view</span>(my_str_rep, <span class="st">&quot;[a-z1-9]{4,}&quot;</span>) <span class="co"># Matches at least four consecutive lowercase letters or digits 1-9</span></span>
 <span id="cb850-2"><a href="match-pattern.html#cb850-2" tabindex="-1"></a><span class="co">#&gt; [1] │ &lt;bbbb&gt;</span></span>
 <span id="cb850-3"><a href="match-pattern.html#cb850-3" tabindex="-1"></a><span class="co">#&gt; [2] │ &lt;1234a&gt;</span></span>
 <span id="cb850-4"><a href="match-pattern.html#cb850-4" tabindex="-1"></a><span class="co">#&gt; [4] │ &lt;abcdef&gt;</span></span>
 <span id="cb850-5"><a href="match-pattern.html#cb850-5" tabindex="-1"></a><span class="co">#&gt; [6] │ &lt;123456789&gt;</span></span></code></pre></div>
-<p>Finally, <code>"[a-z1-9]{4,}"</code> indicates that the string should contain at least four consecutive lowercase letters or digits. As a result, <code>"bbbb"</code>, 1234a”<code>,</code>“abcdef”<code>, and</code>“123456789”` are matched.</p>
+<p>Finally, <code>"[a-z1-9]{4,}"</code> indicates that the string should contain at least four consecutive lowercase letters or digits from 1 to 9. As a result, <code>"bbbb"</code>, <code>"1234a"</code>, <code>"abcdef"</code>, and <code>"123456789"</code> are matched.</p>
 </div>
 <div id="combining-patterns-with-logical-operators" class="section level3 hasAnchor" number="10.2.3">
 <h3><span class="header-section-number">10.2.3</span> Combining Patterns with Logical Operators<a href="match-pattern.html#combining-patterns-with-logical-operators" class="anchor-section" aria-label="Anchor link to header"></a></h3>

@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-24" />
+<meta name="date" content="2026-12-25" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -925,17 +925,17 @@ div.csl-indent {
 <h3><span class="header-section-number">7.4.1</span> Using the <code>heatmap()</code> function<a href="heat-map.html#using-the-heatmap-function" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We will first introduce the function <code>heatmap()</code>, which is available in base R. To use the function, you need to convert the object into a <code>matrix</code> using <code>as.matrix()</code> and specify the rownames of the object.</p>
 <div class="sourceCode" id="cb715"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb715-1"><a href="heat-map.html#cb715-1" tabindex="-1"></a>sgm2004_mat <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(sgm2004[, <span class="sc">-</span><span class="dv">1</span>])</span>
-<span id="cb715-2"><a href="heat-map.html#cb715-2" tabindex="-1"></a><span class="fu">rownames</span>(sgm2004_mat) <span class="ot">&lt;-</span> country_list</span>
+<span id="cb715-2"><a href="heat-map.html#cb715-2" tabindex="-1"></a><span class="fu">rownames</span>(sgm2004_mat) <span class="ot">&lt;-</span> sgm2004<span class="sc">$</span>country</span>
 <span id="cb715-3"><a href="heat-map.html#cb715-3" tabindex="-1"></a>sgm2004_mat</span>
 <span id="cb715-4"><a href="heat-map.html#cb715-4" tabindex="-1"></a><span class="co">#&gt;                population  BMI cholesterol GDP_per_capita</span></span>
 <span id="cb715-5"><a href="heat-map.html#cb715-5" tabindex="-1"></a><span class="co">#&gt; Australia           20200 26.6        5.26          50.30</span></span>
 <span id="cb715-6"><a href="heat-map.html#cb715-6" tabindex="-1"></a><span class="co">#&gt; China             1330000 22.8        4.53           3.39</span></span>
-<span id="cb715-7"><a href="heat-map.html#cb715-7" tabindex="-1"></a><span class="co">#&gt; United States       60300 26.7        5.40          42.80</span></span>
-<span id="cb715-8"><a href="heat-map.html#cb715-8" tabindex="-1"></a><span class="co">#&gt; United Kingdom     295000 28.1        5.22          52.80</span></span>
+<span id="cb715-7"><a href="heat-map.html#cb715-7" tabindex="-1"></a><span class="co">#&gt; United Kingdom      60300 26.7        5.40          42.80</span></span>
+<span id="cb715-8"><a href="heat-map.html#cb715-8" tabindex="-1"></a><span class="co">#&gt; United States      295000 28.1        5.22          52.80</span></span>
 <span id="cb715-9"><a href="heat-map.html#cb715-9" tabindex="-1"></a><span class="co">#&gt; South Africa        47900 29.0        4.63           5.11</span></span>
 <span id="cb715-10"><a href="heat-map.html#cb715-10" tabindex="-1"></a><span class="fu">heatmap</span>(sgm2004_mat)</span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-727-1.png" alt="" width="576" /></p>
-<p>The working of mechanism of a heatmap is that it creates a grid of colored gray-scale rectangles with colors corresponding to the values in the corresponding matrix. By default, the <strong>rows</strong> of the input matrix are scaled to have mean zero and standard deviation one. In our example, perhaps it is more meaningful to scale the <strong>columns</strong> as the represent different variables. We can achieve this by setting <code>scale = "column"</code>.</p>
+<p>The working of mechanism of a heatmap is that it creates a grid of colored rectangles with colors corresponding to the values in the corresponding matrix. By default, the <strong>rows</strong> of the input matrix are scaled to have mean zero and standard deviation one. In our example, perhaps it is more meaningful to scale the <strong>columns</strong> as they represent different variables. We can achieve this by setting <code>scale = "column"</code>.</p>
 <div class="sourceCode" id="cb716"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb716-1"><a href="heat-map.html#cb716-1" tabindex="-1"></a><span class="fu">heatmap</span>(sgm2004_mat, <span class="at">scale =</span> <span class="st">&quot;column&quot;</span>)</span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-728-1.png" alt="" width="576" /></p>
 <p>In addition to generating the heat map, the <code>heatmap()</code> function, by default, also run a <strong>clustering algorithm</strong> on both the rows and columns, and visualize the results with <strong>dendrograms</strong>. To turn off the dendrograms, you can set arguments <code>Rowv = NA</code> and <code>Colv = NA</code> for the row and column dendrograms, respectively.</p>
@@ -963,7 +963,7 @@ div.csl-indent {
 <p>Here, since the variables are not in the same scale, the colors of the tiles are dominated by the <code>population</code> value. As before, we need to scale the variables to make them comparable.</p>
 <div class="sourceCode" id="cb719"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb719-1"><a href="heat-map.html#cb719-1" tabindex="-1"></a>sgm2004_long <span class="ot">&lt;-</span> sgm2004_long <span class="sc">%&gt;%</span> </span>
 <span id="cb719-2"><a href="heat-map.html#cb719-2" tabindex="-1"></a>  <span class="fu">group_by</span>(Var) <span class="sc">%&gt;%</span></span>
-<span id="cb719-3"><a href="heat-map.html#cb719-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">std_value =</span> <span class="fu">scale</span>(value)) <span class="sc">%&gt;%</span></span>
+<span id="cb719-3"><a href="heat-map.html#cb719-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">std_value =</span> <span class="fu">as.numeric</span>(<span class="fu">scale</span>(value))) <span class="sc">%&gt;%</span></span>
 <span id="cb719-4"><a href="heat-map.html#cb719-4" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
 <span id="cb719-5"><a href="heat-map.html#cb719-5" tabindex="-1"></a><span class="fu">ggplot</span>(sgm2004_long) <span class="sc">+</span></span>
 <span id="cb719-6"><a href="heat-map.html#cb719-6" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> country, </span>

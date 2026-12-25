@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-24" />
+<meta name="date" content="2026-12-25" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -913,7 +913,7 @@ div.csl-indent {
 <span id="cb647-2"><a href="density-plot.html#cb647-2" tabindex="-1"></a><span class="fu">library</span>(r02pro)</span>
 <span id="cb647-3"><a href="density-plot.html#cb647-3" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004) <span class="sc">+</span> </span>
 <span id="cb647-4"><a href="density-plot.html#cb647-4" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> cholesterol,</span>
-<span id="cb647-5"><a href="density-plot.html#cb647-5" tabindex="-1"></a>                               <span class="at">y =</span> ..density..))</span>
+<span id="cb647-5"><a href="density-plot.html#cb647-5" tabindex="-1"></a>                               <span class="at">y =</span> <span class="fu">after_stat</span>(density)))</span>
 <span id="cb647-6"><a href="density-plot.html#cb647-6" tabindex="-1"></a><span class="co">#&gt; `stat_bin()` using `bins = 30`. Pick better value `binwidth`.</span></span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-658-1.png" alt="" width="576" /></p>
 <p>There are 30 bins by default. You may notice that this density estimate is not smooth, sometimes we may prefer a smoothed estimate. Then, we can use the <code>geom_density()</code> function to achieve this.</p>
@@ -923,11 +923,11 @@ div.csl-indent {
 <p>This plot shows the so-called “kernel density estimate”, a popular way to estimate the probability density function from sample. The density estimate can be viewed as a smoothed version of the histogram. We can combine the two plots together using global aesthetic mapping.</p>
 <div class="sourceCode" id="cb649"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb649-1"><a href="density-plot.html#cb649-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004, </span>
 <span id="cb649-2"><a href="density-plot.html#cb649-2" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> cholesterol)) <span class="sc">+</span></span>
-<span id="cb649-3"><a href="density-plot.html#cb649-3" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">y =</span> ..density..)) <span class="sc">+</span></span>
-<span id="cb649-4"><a href="density-plot.html#cb649-4" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">size =</span> <span class="dv">2</span>)</span>
+<span id="cb649-3"><a href="density-plot.html#cb649-3" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(density))) <span class="sc">+</span></span>
+<span id="cb649-4"><a href="density-plot.html#cb649-4" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linewidth =</span> <span class="dv">2</span>)</span>
 <span id="cb649-5"><a href="density-plot.html#cb649-5" tabindex="-1"></a><span class="co">#&gt; `stat_bin()` using `bins = 30`. Pick better value `binwidth`.</span></span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-660-1.png" alt="" width="576" /></p>
-<p>Here, we added some global aesthetics in <code>geom_density()</code> to make the density plot red and the line width by setting <code>size = 2</code>. It is clear that the density plot is a useful alternative to the histogram for visualizing continuous data.</p>
+<p>Here, we added some constant-valued aesthetics in <code>geom_density()</code> to make the density plot red and to set the line width with <code>linewidth = 2</code>. It is clear that the density plot is a useful alternative to the histogram for visualizing continuous data.</p>
 <div id="aesthetics-in-density-plots" class="section level3 hasAnchor" number="6.10.1">
 <h3><span class="header-section-number">6.10.1</span> Aesthetics in Density Plots<a href="density-plot.html#aesthetics-in-density-plots" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Now, let’s introduce some commonly used aesthetics for density plots.</p>
@@ -977,10 +977,10 @@ div.csl-indent {
 <span id="cb655-2"><a href="density-plot.html#cb655-2" tabindex="-1"></a>                             <span class="at">vars =</span> <span class="st">&quot;HDI_category&quot;</span>)) <span class="sc">+</span>  </span>
 <span id="cb655-3"><a href="density-plot.html#cb655-3" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="fu">aes</span>(<span class="at">x =</span> cholesterol, </span>
 <span id="cb655-4"><a href="density-plot.html#cb655-4" tabindex="-1"></a>                   <span class="at">linetype =</span> HDI_category), </span>
-<span id="cb655-5"><a href="density-plot.html#cb655-5" tabindex="-1"></a>               <span class="at">size =</span> <span class="dv">1</span>, </span>
+<span id="cb655-5"><a href="density-plot.html#cb655-5" tabindex="-1"></a>               <span class="at">linewidth =</span> <span class="dv">1</span>, </span>
 <span id="cb655-6"><a href="density-plot.html#cb655-6" tabindex="-1"></a>               <span class="at">color =</span> <span class="st">&quot;red&quot;</span>)</span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-666-1.png" alt="" width="576" /></p>
-<p>Here, the <code>size</code> controls the width of the density curve.</p>
+<p>Here, <code>linewidth</code> controls the width of the density curve.</p>
 </div>
 <div id="exercises-44" class="section level3 hasAnchor" number="6.10.2">
 <h3><span class="header-section-number">6.10.2</span> Exercises<a href="density-plot.html#exercises-44" class="anchor-section" aria-label="Anchor link to header"></a></h3>

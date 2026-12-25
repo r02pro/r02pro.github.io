@@ -23,7 +23,7 @@
 <meta name="author" content="Yang Feng" />
 
 
-<meta name="date" content="2026-12-24" />
+<meta name="date" content="2026-12-25" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -660,7 +660,7 @@ div.csl-indent {
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="reorder-observations.html"><a href="reorder-observations.html#exercises-56"><i class="fa fa-check"></i><b>8.3.1</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate() and transmute()</a>
+<li class="chapter" data-level="8.4" data-path="create-variables.html"><a href="create-variables.html"><i class="fa fa-check"></i><b>8.4</b> Create New Variables via mutate()</a>
 <ul>
 <li class="chapter" data-level="8.4.1" data-path="create-variables.html"><a href="create-variables.html#exercises-57"><i class="fa fa-check"></i><b>8.4.1</b> Exercises</a></li>
 </ul></li>
@@ -714,10 +714,10 @@ div.csl-indent {
 <li class="chapter" data-level="9.1.3" data-path="tidy-name-value.html"><a href="tidy-name-value.html#tidy-multiple"><i class="fa fa-check"></i><b>9.1.3</b> Multiple Variables</a></li>
 <li class="chapter" data-level="9.1.4" data-path="tidy-name-value.html"><a href="tidy-name-value.html#exercises-63"><i class="fa fa-check"></i><b>9.1.4</b> Exercises</a></li>
 </ul></li>
-<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns via <code>separate()</code> and <code>unite()</code></a>
+<li class="chapter" data-level="9.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html"><i class="fa fa-check"></i><b>9.2</b> Separate and Combine Columns</a>
 <ul>
 <li class="chapter" data-level="9.2.1" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#combine-columns-via-unite"><i class="fa fa-check"></i><b>9.2.1</b> Combine Columns via <code>unite()</code></a></li>
-<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns-using-separate"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns Using <code>separate()</code></a></li>
+<li class="chapter" data-level="9.2.2" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#separate-one-column-into-multiple-columns"><i class="fa fa-check"></i><b>9.2.2</b> Separate One Column into Multiple Columns</a></li>
 <li class="chapter" data-level="9.2.3" data-path="separate-unite-columns.html"><a href="separate-unite-columns.html#exercises-64"><i class="fa fa-check"></i><b>9.2.3</b> Exercises</a></li>
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="more-on-missing-values.html"><a href="more-on-missing-values.html"><i class="fa fa-check"></i><b>9.3</b> More on Missing Values</a>
@@ -996,12 +996,12 @@ Figure 6.2: Plots Panel Options
 </ul>
 <p>In addition to using the menu options, you can also write script to automatically save the plot to your desired local directory. To do that, you need to do the following three steps:</p>
 <ol style="list-style-type: decimal">
-<li>Specify a file which will serve as the output device for the <code>plot()</code> function. You can use functions <code>png()</code>, <code>jpeg()</code>, <code>png()</code>, and <code>pdf()</code> with the target file name as the argument.</li>
+<li>Specify a file which will serve as the output device for the <code>plot()</code> function. You can use functions <code>png()</code>, <code>jpeg()</code>, and <code>pdf()</code> with the target file name as the argument.</li>
 <li>Run the <code>plot()</code> function.</li>
 <li>Run <code>dev.off()</code> to close the connection.</li>
 </ol>
 <p>Let’s see an example.</p>
-<div class="sourceCode" id="cb520"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb520-1"><a href="scatterplot.html#cb520-1" tabindex="-1"></a><span class="fu">pdf</span>(<span class="st">&quot;data/cholestrol_vs_sugar.pdf&quot;</span>)</span>
+<div class="sourceCode" id="cb520"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb520-1"><a href="scatterplot.html#cb520-1" tabindex="-1"></a><span class="fu">pdf</span>(<span class="st">&quot;data/cholesterol_vs_sugar.pdf&quot;</span>)</span>
 <span id="cb520-2"><a href="scatterplot.html#cb520-2" tabindex="-1"></a><span class="fu">plot</span>(gm2004<span class="sc">$</span>sugar,</span>
 <span id="cb520-3"><a href="scatterplot.html#cb520-3" tabindex="-1"></a>     gm2004<span class="sc">$</span>cholesterol)</span>
 <span id="cb520-4"><a href="scatterplot.html#cb520-4" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div>
@@ -1013,9 +1013,11 @@ Figure 6.2: Plots Panel Options
 <div class="sourceCode" id="cb521"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb521-1"><a href="scatterplot.html#cb521-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb521-2"><a href="scatterplot.html#cb521-2" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004) <span class="sc">+</span></span>
 <span id="cb521-3"><a href="scatterplot.html#cb521-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> sugar,</span>
-<span id="cb521-4"><a href="scatterplot.html#cb521-4" tabindex="-1"></a>                           <span class="at">y =</span> cholesterol))</span></code></pre></div>
+<span id="cb521-4"><a href="scatterplot.html#cb521-4" tabindex="-1"></a>                           <span class="at">y =</span> cholesterol))</span>
+<span id="cb521-5"><a href="scatterplot.html#cb521-5" tabindex="-1"></a><span class="co">#&gt; Warning: Removed 128 rows containing missing values or values outside the scale range</span></span>
+<span id="cb521-6"><a href="scatterplot.html#cb521-6" tabindex="-1"></a><span class="co">#&gt; (`geom_point()`).</span></span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-535-1.png" alt="" width="576" /></p>
-<p>Aside from the expected scatterplot, you can see a warning message “Removed 128 rows containing missing values (geom_point).” This indicates that there are 128 rows in <code>gm2004</code> that contains missing values for <code>sugar</code> and/or <code>cholesterol</code> (see Section <a href="missing-values.html#missing-values">3.10</a> for a detailed treatment of missing values) and they are removed during the plotting process. The removal of missing values for relevant variables is a default behavior for all plots generated by the <strong>ggplot2</strong> package.</p>
+<p>Aside from the expected scatterplot, you can see a warning message saying that 128 rows were removed. This indicates that there are 128 rows in <code>gm2004</code> that contains missing values for <code>sugar</code> and/or <code>cholesterol</code> (see Section <a href="missing-values.html#missing-values">3.10</a> for a detailed treatment of missing values) and they are removed during the plotting process. The removal of missing values for relevant variables is a default behavior for all plots generated by the <strong>ggplot2</strong> package.</p>
 <p>Now, let’s walk through the mechanism of <strong>ggplot2</strong>. In a nutshell, ggplot2 implements the <strong>grammar of graphics</strong>, a coherent system for describing and building graphs. The core idea is simple: every plot is built up in layers, starting from the <em>data</em>, then specifying how variables map to visual properties (<em>aesthetics</em> such as x-position, y-position, color, or size), and finally choosing <em>geometric shapes</em> (<em>geoms</em>, such as points or bars) to draw. Because each step is independent, you can mix and match the pieces to describe an enormous variety of plots with one consistent syntax. A more detailed description of the grammar of graphics can be found in <span class="citation">Wickham (<a href="#ref-wickham2010layered">2010</a>)</span>.</p>
 <p>Let’s break it down into two steps. In <strong>ggplot2</strong>, we always start with the function <code>ggplot()</code> with a data frame or tibble as its argument.</p>
 <div class="sourceCode" id="cb522"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb522-1"><a href="scatterplot.html#cb522-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004)</span></code></pre></div>
@@ -1034,7 +1036,7 @@ Figure 6.2: Plots Panel Options
 <span id="cb524-2"><a href="scatterplot.html#cb524-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> GDP_per_capita,</span>
 <span id="cb524-3"><a href="scatterplot.html#cb524-3" tabindex="-1"></a>                           <span class="at">y =</span> life_expectancy))</span></code></pre></div>
 <p><img src="r02pro_files/figure-html/unnamed-chunk-538-1.png" alt="" width="576" /></p>
-<p>We can see that <code>life_expectancy</code> in general increases (in a non-linear fashion) as <code>GDP_per_capita</code> increases, which is also consistent with our knowledge. From the figure, you can see that there is a pretty heavy left tail for <code>GDP_per_capita</code>: most countries are clustered near zero while a few are very high. This is a common situation for variables that span several <strong>orders of magnitude</strong> (here, from a few hundred to tens of thousands of dollars).</p>
+<p>We can see that <code>life_expectancy</code> in general increases (in a non-linear fashion) as <code>GDP_per_capita</code> increases, which is also consistent with our knowledge. From the figure, you can see that the distribution of <code>GDP_per_capita</code> has a long right tail (it is right-skewed): most countries are clustered near zero while a few are very high. This is a common situation for variables whose values span <strong>orders of magnitude</strong> (here, the values range from 0.289 to 126).</p>
 <p>A standard remedy is to apply a <strong>log transformation</strong> to such a variable before plotting. Log transformations compress large values and spread out small values, which makes patterns at the low end easier to see and often turns curved relationships into more nearly linear ones. You can apply the transformation directly inside the aesthetic mapping, so there is no need to create a separate transformed column.</p>
 <div class="sourceCode" id="cb525"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb525-1"><a href="scatterplot.html#cb525-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004) <span class="sc">+</span></span>
 <span id="cb525-2"><a href="scatterplot.html#cb525-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">log10</span>(GDP_per_capita),</span>
@@ -1049,8 +1051,8 @@ Figure 6.2: Plots Panel Options
 <div class="sourceCode" id="cb526"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb526-1"><a href="scatterplot.html#cb526-1" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> gm2004) <span class="sc">+</span></span>
 <span id="cb526-2"><a href="scatterplot.html#cb526-2" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">x =</span> sugar,</span>
 <span id="cb526-3"><a href="scatterplot.html#cb526-3" tabindex="-1"></a>                           <span class="at">y =</span> cholesterol))</span>
-<span id="cb526-4"><a href="scatterplot.html#cb526-4" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;data/cholestrol_vs_sugar_ggplot.pdf&quot;</span>) <span class="co">#save the plot as a .pdf file</span></span>
-<span id="cb526-5"><a href="scatterplot.html#cb526-5" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;data/cholestrol_vs_sugar_ggplot.jpg&quot;</span>) <span class="co">#save the plot as a .jpg image</span></span></code></pre></div>
+<span id="cb526-4"><a href="scatterplot.html#cb526-4" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;data/cholesterol_vs_sugar_ggplot.pdf&quot;</span>) <span class="co">#save the plot as a .pdf file</span></span>
+<span id="cb526-5"><a href="scatterplot.html#cb526-5" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">&quot;data/cholesterol_vs_sugar_ggplot.jpg&quot;</span>) <span class="co">#save the plot as a .jpg image</span></span></code></pre></div>
 </div>
 <div id="exercises-35" class="section level3 hasAnchor" number="6.1.5">
 <h3><span class="header-section-number">6.1.5</span> Exercises<a href="scatterplot.html#exercises-35" class="anchor-section" aria-label="Anchor link to header"></a></h3>
