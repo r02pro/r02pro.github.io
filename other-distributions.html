@@ -965,10 +965,7 @@ div.csl-indent {
 <span id="cb877-8"><a href="other-distributions.html#cb877-8" tabindex="-1"></a><span class="co"># cdf: Probability of 5 or fewer successes</span></span>
 <span id="cb877-9"><a href="other-distributions.html#cb877-9" tabindex="-1"></a><span class="fu">pbinom</span>(<span class="dv">5</span>, size, prob)</span>
 <span id="cb877-10"><a href="other-distributions.html#cb877-10" tabindex="-1"></a><span class="co">#&gt; [1] 0.6230469</span></span></code></pre></div>
-<p>Let’s compute the probability of fewer than 5 successes plus half the probability of exactly 5 successes.</p>
-<div class="sourceCode" id="cb878"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb878-1"><a href="other-distributions.html#cb878-1" tabindex="-1"></a><span class="fu">pbinom</span>(<span class="dv">5</span>, size, prob) <span class="sc">-</span> <span class="fu">dbinom</span>(<span class="dv">5</span>, size, prob) <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb878-2"><a href="other-distributions.html#cb878-2" tabindex="-1"></a><span class="co">#&gt; [1] 0.5</span></span></code></pre></div>
-<p>Is it surprising? The <span class="math inline">\(\text{Binomial}(10, 0.5)\)</span> distribution is symmetric around 5, so the probability of fewer than 5 successes equals the probability of more than 5 successes. The two probabilities together with the probability of exactly 5 successes add up to 1, which gives the result.</p>
+<p>We have <code>pbinom(5, size, prob) - dbinom(5, size, prob)/2 = 0.5</code>. Is it surprising?</p>
 </div>
 <div id="poisson-distribution" class="section level3 hasAnchor" number="11.2.3">
 <h3><span class="header-section-number">11.2.3</span> Poisson Distribution<a href="other-distributions.html#poisson-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1004,11 +1001,11 @@ div.csl-indent {
 </tbody>
 </table>
 <p>Let’s look at <span class="math inline">\(\text{Poisson}(4)\)</span>.</p>
-<div class="sourceCode" id="cb879"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb879-1"><a href="other-distributions.html#cb879-1" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="dv">4</span>  <span class="co"># Average rate of occurrence</span></span>
-<span id="cb879-2"><a href="other-distributions.html#cb879-2" tabindex="-1"></a></span>
-<span id="cb879-3"><a href="other-distributions.html#cb879-3" tabindex="-1"></a><span class="co"># PMF: Probability of exactly 3 events</span></span>
-<span id="cb879-4"><a href="other-distributions.html#cb879-4" tabindex="-1"></a><span class="fu">dpois</span>(<span class="dv">3</span>, lambda)</span>
-<span id="cb879-5"><a href="other-distributions.html#cb879-5" tabindex="-1"></a><span class="co">#&gt; [1] 0.1953668</span></span></code></pre></div>
+<div class="sourceCode" id="cb878"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb878-1"><a href="other-distributions.html#cb878-1" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="dv">4</span>  <span class="co"># Average rate of occurrence</span></span>
+<span id="cb878-2"><a href="other-distributions.html#cb878-2" tabindex="-1"></a></span>
+<span id="cb878-3"><a href="other-distributions.html#cb878-3" tabindex="-1"></a><span class="co"># PMF: Probability of exactly 3 events</span></span>
+<span id="cb878-4"><a href="other-distributions.html#cb878-4" tabindex="-1"></a><span class="fu">dpois</span>(<span class="dv">3</span>, lambda)</span>
+<span id="cb878-5"><a href="other-distributions.html#cb878-5" tabindex="-1"></a><span class="co">#&gt; [1] 0.1953668</span></span></code></pre></div>
 </div>
 <div id="exponential-distribution" class="section level3 hasAnchor" number="11.2.4">
 <h3><span class="header-section-number">11.2.4</span> Exponential Distribution<a href="other-distributions.html#exponential-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1044,11 +1041,11 @@ div.csl-indent {
 </tbody>
 </table>
 <p>Let’s look at an example of <span class="math inline">\(\text{Exponential}(2)\)</span>.</p>
-<div class="sourceCode" id="cb880"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb880-1"><a href="other-distributions.html#cb880-1" tabindex="-1"></a>rate <span class="ot">&lt;-</span> <span class="dv">2</span>  <span class="co"># Rate parameter</span></span>
-<span id="cb880-2"><a href="other-distributions.html#cb880-2" tabindex="-1"></a></span>
-<span id="cb880-3"><a href="other-distributions.html#cb880-3" tabindex="-1"></a><span class="co"># PDF: Density at x = 1</span></span>
-<span id="cb880-4"><a href="other-distributions.html#cb880-4" tabindex="-1"></a><span class="fu">dexp</span>(<span class="dv">1</span>, rate)</span>
-<span id="cb880-5"><a href="other-distributions.html#cb880-5" tabindex="-1"></a><span class="co">#&gt; [1] 0.2706706</span></span></code></pre></div>
+<div class="sourceCode" id="cb879"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb879-1"><a href="other-distributions.html#cb879-1" tabindex="-1"></a>rate <span class="ot">&lt;-</span> <span class="dv">2</span>  <span class="co"># Rate parameter</span></span>
+<span id="cb879-2"><a href="other-distributions.html#cb879-2" tabindex="-1"></a></span>
+<span id="cb879-3"><a href="other-distributions.html#cb879-3" tabindex="-1"></a><span class="co"># PDF: Density at x = 1</span></span>
+<span id="cb879-4"><a href="other-distributions.html#cb879-4" tabindex="-1"></a><span class="fu">dexp</span>(<span class="dv">1</span>, rate)</span>
+<span id="cb879-5"><a href="other-distributions.html#cb879-5" tabindex="-1"></a><span class="co">#&gt; [1] 0.2706706</span></span></code></pre></div>
 </div>
 <div id="a-summary-of-commonly-used-distributions" class="section level3 hasAnchor" number="11.2.5">
 <h3><span class="header-section-number">11.2.5</span> A Summary of Commonly Used Distributions<a href="other-distributions.html#a-summary-of-commonly-used-distributions" class="anchor-section" aria-label="Anchor link to header"></a></h3>
